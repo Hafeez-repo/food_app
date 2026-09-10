@@ -1,0 +1,1154 @@
+// Centralized Food, Restaurant, and Category Dataset for FoodieExpress
+
+export const CATEGORY_DATA = {
+  pizza: {
+    name: 'Pizza',
+    icon: '🍕',
+    slug: 'pizza',
+    tagline: 'Hot, cheesy, and freshly baked artisan slices',
+    description: 'Crispy stone-baked crusts loaded with rich Italian sauces, premium mozzarella, and garden-fresh toppings.',
+    items: [
+      {
+        id: 'piz-1',
+        name: 'Margherita Supreme',
+        description: 'San Marzano tomato sauce, fresh buffalo mozzarella, extra virgin olive oil, and aromatic sweet basil.',
+        price: 299,
+        rating: 4.9,
+        reviews: 218,
+        prepTime: '20-25 min',
+        badge: 'Bestseller',
+        isVeg: true,
+        category: 'Pizza',
+        categorySlug: 'pizza',
+        image: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'piz-2',
+        name: 'Double Pepperoni Feast',
+        description: 'Generous layers of spicy Italian pepperoni, melted whole-milk mozzarella, and oregano on hand-tossed dough.',
+        price: 389,
+        rating: 4.8,
+        reviews: 340,
+        prepTime: '20-30 min',
+        badge: 'Popular',
+        isVeg: false,
+        category: 'Pizza',
+        categorySlug: 'pizza',
+        image: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'piz-3',
+        name: 'Smoky BBQ Chicken',
+        description: 'Tender grilled chicken breast, smoky house BBQ sauce, red onion crisps, cilantro, and smoked gouda cheese.',
+        price: 399,
+        rating: 4.7,
+        reviews: 195,
+        prepTime: '25-30 min',
+        badge: "Chef's Special",
+        isVeg: false,
+        category: 'Pizza',
+        categorySlug: 'pizza',
+        image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'piz-4',
+        name: 'Truffle Wild Mushroom',
+        description: 'Portobello & cremini mushrooms with black truffle oil drizzle, fontina cheese, and fresh thyme.',
+        price: 429,
+        rating: 4.9,
+        reviews: 164,
+        prepTime: '25-35 min',
+        badge: 'Gourmet',
+        isVeg: true,
+        category: 'Pizza',
+        categorySlug: 'pizza',
+        image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'piz-5',
+        name: 'Quattro Formaggi',
+        description: 'Four cheese blend of gorgonzola, parmesan reggiano, fresh mozzarella, and creamy ricotta.',
+        price: 369,
+        rating: 4.6,
+        reviews: 112,
+        prepTime: '20-25 min',
+        badge: 'Classic',
+        isVeg: true,
+        category: 'Pizza',
+        categorySlug: 'pizza',
+        image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'piz-6',
+        name: 'Garden Veggie Harvest',
+        description: 'Bell peppers, red onions, kalamata olives, sun-dried tomatoes, roasted garlic, and baby spinach.',
+        price: 329,
+        rating: 4.7,
+        reviews: 143,
+        prepTime: '20-25 min',
+        badge: 'Healthy Choice',
+        isVeg: true,
+        category: 'Pizza',
+        categorySlug: 'pizza',
+        image: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'piz-7',
+        name: 'Paneer Tikka Makhani Pizza',
+        description: 'Spiced tandoori paneer cubes, makhani gravy sauce base, diced bell peppers, onion, and liquid cheese.',
+        price: 359,
+        rating: 4.9,
+        reviews: 275,
+        prepTime: '20-25 min',
+        badge: 'Desi Fusion 🔥',
+        isVeg: true,
+        category: 'Pizza',
+        categorySlug: 'pizza',
+        image: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'piz-8',
+        name: 'Fiery Peri Peri Chicken Pizza',
+        description: 'Succulent peri-peri chicken chunks, jalapenos, red paprika, mozzarella, and spicy peri-peri drizzle.',
+        price: 419,
+        rating: 4.8,
+        reviews: 210,
+        prepTime: '20-30 min',
+        badge: 'Spicy Delight',
+        isVeg: false,
+        category: 'Pizza',
+        categorySlug: 'pizza',
+        image: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  },
+  burger: {
+    name: 'Burger',
+    icon: '🍔',
+    slug: 'burger',
+    tagline: 'Juicy, flame-grilled gourmet smash burgers & buns',
+    description: 'Prime patties, crispy toasted brioche buns, melted cheddar, and secret house sauces made fresh to order.',
+    items: [
+      {
+        id: 'brg-1',
+        name: 'Classic Smash Cheeseburger',
+        description: 'Double juicy patties, aged cheddar, caramelized onions, crisp pickles, and secret burger sauce on toasted brioche.',
+        price: 249,
+        rating: 4.9,
+        reviews: 420,
+        prepTime: '15-20 min',
+        badge: 'Bestseller',
+        isVeg: false,
+        category: 'Burger',
+        categorySlug: 'burger',
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'brg-2',
+        name: 'Smoky Bacon BBQ Burger',
+        description: 'Crisp smoked bacon, crispy onion rings, sharp cheddar cheese, and smoky chipotle BBQ glaze.',
+        price: 299,
+        rating: 4.8,
+        reviews: 285,
+        prepTime: '15-25 min',
+        badge: 'Popular',
+        isVeg: false,
+        category: 'Burger',
+        categorySlug: 'burger',
+        image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'brg-3',
+        name: 'Crispy Buttermilk Chicken',
+        description: 'Golden fried chicken breast tossed in hot honey, house slaw, spicy mayo, and pickles on a buttered sesame bun.',
+        price: 279,
+        rating: 4.9,
+        reviews: 310,
+        prepTime: '15-20 min',
+        badge: "Chef's Special",
+        isVeg: false,
+        category: 'Burger',
+        categorySlug: 'burger',
+        image: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'brg-4',
+        name: 'Truffle Mushroom Swiss',
+        description: 'Sautéed forest mushrooms, melted Swiss emmental, truffle aioli, and baby arugula on a brioche bun.',
+        price: 319,
+        rating: 4.7,
+        reviews: 178,
+        badge: 'Gourmet',
+        prepTime: '20-25 min',
+        isVeg: false,
+        category: 'Burger',
+        categorySlug: 'burger',
+        image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'brg-5',
+        name: 'Spicy Paneer Royale Burger',
+        description: 'Crispy golden fried cottage cheese patty infused with peri-peri marinade, lettuce, and mint mayo.',
+        price: 219,
+        rating: 4.8,
+        reviews: 345,
+        prepTime: '15-20 min',
+        badge: 'Desi Favorite',
+        isVeg: true,
+        category: 'Burger',
+        categorySlug: 'burger',
+        image: 'https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'brg-6',
+        name: 'Firehouse Jalapeño Burger',
+        description: 'Spiced beef patty with pepper jack cheese, grilled jalapeños, habanero salsa, and crispy tortilla strips.',
+        price: 269,
+        rating: 4.6,
+        reviews: 142,
+        prepTime: '15-20 min',
+        badge: 'Spicy 🔥',
+        isVeg: false,
+        category: 'Burger',
+        categorySlug: 'burger',
+        image: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'brg-7',
+        name: 'Crispy Maharaja Chicken Burger',
+        description: 'Double layer crispy fried chicken patties, habanero cheese sauce, fresh lettuce, and pickled gherkins.',
+        price: 329,
+        rating: 4.9,
+        reviews: 380,
+        prepTime: '15-20 min',
+        badge: 'King Size',
+        isVeg: false,
+        category: 'Burger',
+        categorySlug: 'burger',
+        image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'brg-8',
+        name: 'Crispy Aloo Tikki Supreme',
+        description: 'Spiced golden potato patty, sliced tomatoes, onions, sweet and spicy chutneys on a sesame toasted bun.',
+        price: 149,
+        rating: 4.7,
+        reviews: 490,
+        prepTime: '10-15 min',
+        badge: 'Budget Pick',
+        isVeg: true,
+        category: 'Burger',
+        categorySlug: 'burger',
+        image: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  },
+  indian: {
+    name: 'Biryani & Indian',
+    icon: '🍛',
+    slug: 'indian',
+    tagline: 'Rich, aromatic curries, clay-oven tandoori & fragrant biryanis',
+    description: 'Authentic spice blends slow-cooked with fresh ingredients, served with warm butter naans and fragrant basmati rice.',
+    items: [
+      {
+        id: 'ind-1',
+        name: 'Royal Butter Chicken (Murgh Makhani)',
+        description: 'Tender tandoor-roasted chicken in a rich, creamy tomato and cashew nut gravy infused with fenugreek and butter.',
+        price: 349,
+        rating: 4.9,
+        reviews: 512,
+        prepTime: '25-30 min',
+        badge: 'Bestseller',
+        isVeg: false,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'ind-2',
+        name: 'Paneer Tikka Masala',
+        description: 'Marinated cottage cheese cubes chargrilled and simmered in a spiced onion-tomato gravy with bell peppers.',
+        price: 299,
+        rating: 4.8,
+        reviews: 290,
+        prepTime: '20-25 min',
+        badge: 'Vegetarian Special',
+        isVeg: true,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'ind-3',
+        name: 'Hyderabadi Dum Chicken Biryani',
+        description: 'Long-grain fragrant basmati rice layered with spiced marinated tender chicken, fried onions, mint, and saffron.',
+        price: 379,
+        rating: 4.9,
+        reviews: 640,
+        prepTime: '25-35 min',
+        badge: 'Signature Dish',
+        isVeg: false,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'ind-4',
+        name: 'Dal Makhani with 2 Garlic Naans',
+        description: 'Black lentils slow-cooked overnight with creamy butter and tomatoes, served with hot clay-oven garlic naans.',
+        price: 269,
+        rating: 4.8,
+        reviews: 235,
+        prepTime: '20-25 min',
+        badge: 'Classic Comfort',
+        isVeg: true,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'ind-5',
+        name: 'Kashmiri Mutton Rogan Josh',
+        description: 'Slow-braised lamb chunks in an aromatic gravy scented with Kashmiri red chilies, cardamom, and fennel.',
+        price: 449,
+        rating: 4.9,
+        reviews: 174,
+        prepTime: '30-40 min',
+        badge: "Chef's Choice",
+        isVeg: false,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1545247181-516773cae7be?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'ind-6',
+        name: 'Crispy Samosa Chaat',
+        description: 'Golden spiced potato samosas crushed and layered with chickpeas, yogurt, tamarind, and mint chutneys.',
+        price: 149,
+        rating: 4.7,
+        reviews: 215,
+        prepTime: '15-20 min',
+        badge: 'Street Food',
+        isVeg: true,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'ind-7',
+        name: 'Amritsari Chole Bhature Combo',
+        description: 'Piping hot fluffy fried bhature served with spicy chickpea curry, pickled onions, and mint chutney.',
+        price: 199,
+        rating: 4.9,
+        reviews: 410,
+        prepTime: '15-20 min',
+        badge: 'Popular Breakfast',
+        isVeg: true,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'ind-8',
+        name: 'Tandoori Chicken Platter (Full)',
+        description: 'Whole spring chicken marinated in Kashmiri spices and yogurt, chargrilled to perfection with onion rings & lemon.',
+        price: 499,
+        rating: 4.9,
+        reviews: 320,
+        prepTime: '25-30 min',
+        badge: 'Party Platter',
+        isVeg: false,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'ind-9',
+        name: 'Shahi Malai Kofta Curry',
+        description: 'Melt-in-mouth cottage cheese and potato dumplings simmered in a velvety sweet cashew gravy.',
+        price: 319,
+        rating: 4.8,
+        reviews: 180,
+        prepTime: '20-25 min',
+        badge: 'Royal Gravy',
+        isVeg: true,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'ind-10',
+        name: 'Hyderabadi Veg Dum Biryani',
+        description: 'Fresh vegetables, paneer cubes, and basmati rice slow-cooked in a sealed clay pot with saffron and spices.',
+        price: 299,
+        rating: 4.8,
+        reviews: 295,
+        prepTime: '25-30 min',
+        badge: 'Veg Delight',
+        isVeg: true,
+        category: 'Biryani & Indian',
+        categorySlug: 'indian',
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  },
+  chinese: {
+    name: 'Chinese & Asian',
+    icon: '🥡',
+    slug: 'chinese',
+    tagline: 'Wok-tossed noodles, handcrafted dumplings & savory stir-fries',
+    description: 'Authentic regional flavors prepared with wok hei technique, fresh scallions, ginger, garlic, and savory glazes.',
+    items: [
+      {
+        id: 'chn-1',
+        name: 'Kung Pao Chicken',
+        description: 'Wok-seared diced chicken with roasted peanuts, chili peppers, scallions, and a sweet & tangy Sichuan sauce.',
+        price: 319,
+        rating: 4.8,
+        reviews: 310,
+        prepTime: '15-20 min',
+        badge: 'Bestseller',
+        isVeg: false,
+        category: 'Chinese & Asian',
+        categorySlug: 'chinese',
+        image: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'chn-2',
+        name: 'Steamed Dim Sum Platter (8 pcs)',
+        description: 'Assortment of handmade prawn dumplings, chicken momos, and vegetable crystal dim sums with spicy chili oil.',
+        price: 349,
+        rating: 4.9,
+        reviews: 260,
+        prepTime: '20-25 min',
+        badge: "Chef's Special",
+        isVeg: false,
+        category: 'Chinese & Asian',
+        categorySlug: 'chinese',
+        image: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'chn-3',
+        name: 'Szechuan Dan Dan Noodles',
+        description: 'Fresh springy wheat noodles in spicy sesame-chili broth topped with minced chicken, bok choy, and crushed peanuts.',
+        price: 289,
+        rating: 4.7,
+        reviews: 195,
+        prepTime: '15-20 min',
+        badge: 'Spicy 🔥',
+        isVeg: false,
+        category: 'Chinese & Asian',
+        categorySlug: 'chinese',
+        image: 'https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'chn-4',
+        name: 'Chilli Chicken Dry',
+        description: 'Crispy fried chicken tossed with green chilies, onions, bell peppers, and savory soy garlic sauce.',
+        price: 299,
+        rating: 4.9,
+        reviews: 420,
+        prepTime: '15-20 min',
+        badge: 'Indo-Chinese Hit',
+        isVeg: false,
+        category: 'Chinese & Asian',
+        categorySlug: 'chinese',
+        image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'chn-5',
+        name: 'Veg Schezwan Hakka Noodles',
+        description: 'Wok-tossed noodles with shredded cabbage, bell peppers, carrots, spring onions, and spicy Schezwan sauce.',
+        price: 229,
+        rating: 4.8,
+        reviews: 315,
+        prepTime: '15-20 min',
+        badge: 'Classic',
+        isVeg: true,
+        category: 'Chinese & Asian',
+        categorySlug: 'chinese',
+        image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'chn-6',
+        name: 'Crispy Veg Spring Rolls (6 pcs)',
+        description: 'Golden rolls stuffed with shredded cabbage, carrots, glass noodles, and shiitake mushrooms served with sweet chili dip.',
+        price: 179,
+        rating: 4.7,
+        reviews: 180,
+        prepTime: '10-15 min',
+        badge: 'Vegetarian',
+        isVeg: true,
+        category: 'Chinese & Asian',
+        categorySlug: 'chinese',
+        image: 'https://images.unsplash.com/photo-1548865177-3e117172fa5f?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'chn-7',
+        name: 'Veg Manchurian Gravy with Fried Rice',
+        description: 'Golden vegetable dumplings in thick spicy garlic soy gravy, paired with wok-tossed vegetable fried rice.',
+        price: 269,
+        rating: 4.8,
+        reviews: 240,
+        prepTime: '20-25 min',
+        badge: 'Value Meal',
+        isVeg: true,
+        category: 'Chinese & Asian',
+        categorySlug: 'chinese',
+        image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'chn-8',
+        name: 'Steamed Chicken Momos with Red Chutney',
+        description: 'Juicy spiced minced chicken wrapped in thin dough, steamed fresh and served with fiery red pepper chutney.',
+        price: 189,
+        rating: 4.9,
+        reviews: 490,
+        prepTime: '15-20 min',
+        badge: 'Crowd Favorite',
+        isVeg: false,
+        category: 'Chinese & Asian',
+        categorySlug: 'chinese',
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  },
+  rolls: {
+    name: 'Rolls & Wraps',
+    icon: '🌯',
+    slug: 'rolls',
+    tagline: 'Kathi rolls, toasted wraps & juicy shawarmas on the go',
+    description: 'Hot parathas wrapped around succulent tandoori meats, spiced paneer, fresh onions, and tangy mint dips.',
+    items: [
+      {
+        id: 'rol-1',
+        name: 'Paneer Tikka Kathi Roll',
+        description: 'Char-grilled cottage cheese cubes, sauteed bell peppers, and onion rings wrapped in a flaky layered paratha.',
+        price: 189,
+        rating: 4.9,
+        reviews: 320,
+        prepTime: '10-15 min',
+        badge: 'Bestseller',
+        isVeg: true,
+        category: 'Rolls & Wraps',
+        categorySlug: 'rolls',
+        image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rol-2',
+        name: 'Butter Chicken Kathi Roll',
+        description: 'Tender chicken tikka tossed in rich butter gravy wrapped with mint chutney in a buttered paratha.',
+        price: 229,
+        rating: 4.9,
+        reviews: 450,
+        prepTime: '10-15 min',
+        badge: 'Chef Favorite',
+        isVeg: false,
+        category: 'Rolls & Wraps',
+        categorySlug: 'rolls',
+        image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rol-3',
+        name: 'Double Egg Double Chicken Roll',
+        description: 'Flaky paratha coated with two eggs, filled with spiced roasted chicken and tangy lime-onion relish.',
+        price: 239,
+        rating: 4.8,
+        reviews: 380,
+        prepTime: '10-15 min',
+        badge: 'Power Roll',
+        isVeg: false,
+        category: 'Rolls & Wraps',
+        categorySlug: 'rolls',
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rol-4',
+        name: 'Falafel & Hummus Pita Wrap',
+        description: 'Crispy herb falafel bullets, creamy garlic hummus, pickled cucumbers, and tahini sauce in warm pita bread.',
+        price: 199,
+        rating: 4.7,
+        reviews: 190,
+        prepTime: '10-15 min',
+        badge: 'Mediterranean',
+        isVeg: true,
+        category: 'Rolls & Wraps',
+        categorySlug: 'rolls',
+        image: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rol-5',
+        name: 'Smoky Soya Chaap Roll',
+        description: 'Tandoor chargrilled soya chaap marinated in tikka spices with creamy garlic mayo and pickled onions.',
+        price: 179,
+        rating: 4.8,
+        reviews: 210,
+        prepTime: '10-15 min',
+        badge: 'High Protein Veg',
+        isVeg: true,
+        category: 'Rolls & Wraps',
+        categorySlug: 'rolls',
+        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rol-6',
+        name: 'Mutton Seekh Kebab Roll',
+        description: 'Juicy spiced minced mutton seekh kebab wrapped in a buttered rumali roti with green chutney.',
+        price: 269,
+        rating: 4.9,
+        reviews: 270,
+        prepTime: '15-20 min',
+        badge: 'Royal Roll',
+        isVeg: false,
+        category: 'Rolls & Wraps',
+        categorySlug: 'rolls',
+        image: 'https://images.unsplash.com/photo-1545247181-516773cae7be?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  },
+  'south-indian': {
+    name: 'South Indian',
+    icon: '🥞',
+    slug: 'south-indian',
+    tagline: 'Crispy golden dosas, fluffy idlis & steaming filter coffee',
+    description: 'Fresh fermented rice-lentil batters cooked with pure ghee, served with rich sambar and coconut chutneys.',
+    items: [
+      {
+        id: 'sth-1',
+        name: 'Mysore Masala Dosa',
+        description: 'Crispy fermented crepe smeared with spicy red garlic chutney and stuffed with spiced mashed potato.',
+        price: 179,
+        rating: 4.9,
+        reviews: 520,
+        prepTime: '15-20 min',
+        badge: 'Bestseller',
+        isVeg: true,
+        category: 'South Indian',
+        categorySlug: 'south-indian',
+        image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'sth-2',
+        name: 'Ghee Roast Paper Dosa',
+        description: 'Extra large paper-thin golden dosa roasted in pure desi cow ghee, served with 3 varieties of chutneys.',
+        price: 199,
+        rating: 4.8,
+        reviews: 310,
+        prepTime: '15-20 min',
+        badge: 'Pure Ghee',
+        isVeg: true,
+        category: 'South Indian',
+        categorySlug: 'south-indian',
+        image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'sth-3',
+        name: 'Steamed Idli & Medu Vada Combo',
+        description: 'Two fluffy melt-in-mouth rice cakes and one crispy lentil donut, served dipped in piping hot sambar.',
+        price: 139,
+        rating: 4.9,
+        reviews: 430,
+        prepTime: '10-15 min',
+        badge: 'Healthy Breakfast',
+        isVeg: true,
+        category: 'South Indian',
+        categorySlug: 'south-indian',
+        image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'sth-4',
+        name: 'Cheese Chilli Burst Dosa',
+        description: 'Golden dosa loaded with molten mozzarella cheese, finely chopped green chillies, onions, and coriander.',
+        price: 229,
+        rating: 4.7,
+        reviews: 215,
+        prepTime: '15-20 min',
+        badge: 'Cheesy Twist',
+        isVeg: true,
+        category: 'South Indian',
+        categorySlug: 'south-indian',
+        image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'sth-5',
+        name: 'Podi Thatte Idli with Ghee',
+        description: 'Large saucer-shaped soft idli drenched in aromatic gun powder (podi) and hot melted clarified butter.',
+        price: 149,
+        rating: 4.9,
+        reviews: 290,
+        prepTime: '10-15 min',
+        badge: 'Signature',
+        isVeg: true,
+        category: 'South Indian',
+        categorySlug: 'south-indian',
+        image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'sth-6',
+        name: 'Malabar Parotta with Veg Kurma (2 pcs)',
+        description: 'Flaky multi-layered Kerala parottas paired with rich coconut vegetable kurma gravy.',
+        price: 189,
+        rating: 4.8,
+        reviews: 240,
+        prepTime: '15-20 min',
+        badge: 'Kerala Special',
+        isVeg: true,
+        category: 'South Indian',
+        categorySlug: 'south-indian',
+        image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  },
+  desserts: {
+    name: 'Desserts & Sweets',
+    icon: '🍰',
+    slug: 'desserts',
+    tagline: 'Decadent cakes, artisan ice creams & sweet delicacies',
+    description: 'Irresistible sweet treats handcrafted by pastry chefs with rich Belgian chocolate, berries, and velvety creams.',
+    items: [
+      {
+        id: 'des-1',
+        name: 'Molten Chocolate Lava Cake',
+        description: 'Warm dark chocolate sponge cake with an oozing Belgian fudge center, served with vanilla bean gelato.',
+        price: 229,
+        rating: 4.9,
+        reviews: 440,
+        prepTime: '15-20 min',
+        badge: 'Bestseller',
+        isVeg: true,
+        category: 'Desserts & Sweets',
+        categorySlug: 'desserts',
+        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'des-2',
+        name: 'Classic New York Cheesecake',
+        description: 'Silky smooth baked cream cheese filling on a buttery graham cracker crust with strawberry compote.',
+        price: 249,
+        rating: 4.8,
+        reviews: 310,
+        prepTime: '10-15 min',
+        badge: 'Popular',
+        isVeg: true,
+        category: 'Desserts & Sweets',
+        categorySlug: 'desserts',
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'des-3',
+        name: 'Royal Gulab Jamun with Rabri (2 pcs)',
+        description: 'Hot soft khoya gulab jamuns immersed in cardamom sugar syrup, topped with thick chilled saffron rabri.',
+        price: 169,
+        rating: 4.9,
+        reviews: 480,
+        prepTime: '5-10 min',
+        badge: 'Traditional Hit',
+        isVeg: true,
+        category: 'Desserts & Sweets',
+        categorySlug: 'desserts',
+        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'des-4',
+        name: 'Rich Rasmalai Cake Slice',
+        description: 'Fusion vanilla sponge soaked in saffron cardamom milk, layered with soft rasmalai chunks and pistachios.',
+        price: 199,
+        rating: 4.9,
+        reviews: 320,
+        prepTime: '5-10 min',
+        badge: 'Fusion Special',
+        isVeg: true,
+        category: 'Desserts & Sweets',
+        categorySlug: 'desserts',
+        image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'des-5',
+        name: 'Artisan Tiramisu Classico',
+        description: 'Espresso-soaked ladyfingers layered with whipped mascarpone cream and dusted with Dutch cocoa.',
+        price: 239,
+        rating: 4.9,
+        reviews: 280,
+        prepTime: '10-15 min',
+        badge: "Chef's Special",
+        isVeg: true,
+        category: 'Desserts & Sweets',
+        categorySlug: 'desserts',
+        image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'des-6',
+        name: 'Gourmet Gelato Trio (3 Scoops)',
+        description: 'Three scoops of authentic Italian gelato: Madagascar Vanilla, Belgian Chocolate, and Sicilian Pistachio.',
+        price: 189,
+        rating: 4.7,
+        reviews: 195,
+        prepTime: '5-10 min',
+        badge: 'Refreshing',
+        isVeg: true,
+        category: 'Desserts & Sweets',
+        categorySlug: 'desserts',
+        image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'des-7',
+        name: 'Fresh Berry Pavlova',
+        description: 'Crisp meringue nest with a marshmallow soft center topped with whipped cream and fresh wild berries.',
+        price: 219,
+        rating: 4.8,
+        reviews: 150,
+        prepTime: '10-15 min',
+        badge: 'Light & Sweet',
+        isVeg: true,
+        category: 'Desserts & Sweets',
+        categorySlug: 'desserts',
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'des-8',
+        name: 'Warm Cinnamon Churros with Nutella Dip',
+        description: 'Crispy fried churro loops dusted with cinnamon sugar, served with warm Nutella and dulce de leche dipping cups.',
+        price: 179,
+        rating: 4.9,
+        reviews: 320,
+        prepTime: '10-15 min',
+        badge: 'Favorite',
+        isVeg: true,
+        category: 'Desserts & Sweets',
+        categorySlug: 'desserts',
+        image: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  },
+  dessert: {
+    // Alias for desserts
+    get name() { return CATEGORY_DATA.desserts.name; },
+    get icon() { return CATEGORY_DATA.desserts.icon; },
+    get slug() { return 'desserts'; },
+    get tagline() { return CATEGORY_DATA.desserts.tagline; },
+    get description() { return CATEGORY_DATA.desserts.description; },
+    get items() { return CATEGORY_DATA.desserts.items; }
+  },
+  drinks: {
+    name: 'Drinks & Shakes',
+    icon: '🥤',
+    slug: 'drinks',
+    tagline: 'Chilled smoothies, thick milkshakes & refreshing mocktails',
+    description: 'Fresh pressed fruit blends, artisanal iced coffees, teas, and sparkling botanical refreshers to quench your thirst.',
+    items: [
+      {
+        id: 'drk-1',
+        name: 'Alphonso Mango Thick Shake',
+        description: 'Real Ratnagiri Alphonso mango pulp blended with rich vanilla ice cream, topped with chopped pistachios.',
+        price: 169,
+        rating: 4.9,
+        reviews: 380,
+        prepTime: '5-10 min',
+        badge: 'Bestseller',
+        isVeg: true,
+        category: 'Drinks & Shakes',
+        categorySlug: 'drinks',
+        image: 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'drk-2',
+        name: 'Iced Salted Caramel Cold Coffee',
+        description: 'Double shot espresso over chilled milk with rich caramel swirl, crushed ice, and whipped cold foam.',
+        price: 169,
+        rating: 4.8,
+        reviews: 350,
+        prepTime: '5-10 min',
+        badge: 'Popular',
+        isVeg: true,
+        category: 'Drinks & Shakes',
+        categorySlug: 'drinks',
+        image: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'drk-3',
+        name: 'Fresh Mint Lime Mojito',
+        description: 'Muddled fresh garden mint leaves, zesty lemon juice, raw cane sugar, and sparkling club soda over crushed ice.',
+        price: 129,
+        rating: 4.7,
+        reviews: 190,
+        prepTime: '5-10 min',
+        badge: 'Refreshing',
+        isVeg: true,
+        category: 'Drinks & Shakes',
+        categorySlug: 'drinks',
+        image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'drk-4',
+        name: 'Belgian Dark Chocolate Overload Shake',
+        description: 'Thick creamy shake made with 70% dark Belgian chocolate, brownie crumbs, and chocolate drizzle.',
+        price: 199,
+        rating: 4.9,
+        reviews: 420,
+        prepTime: '5-10 min',
+        badge: "Chef's Special",
+        isVeg: true,
+        category: 'Drinks & Shakes',
+        categorySlug: 'drinks',
+        image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'drk-5',
+        name: 'Cold Brew Nitro Coffee',
+        description: 'Steeped for 20 hours with single-origin beans, nitrogen-infused for an ultra-creamy velvety cascade.',
+        price: 159,
+        rating: 4.8,
+        reviews: 160,
+        prepTime: '5 min',
+        badge: 'Energy Boost',
+        isVeg: true,
+        category: 'Drinks & Shakes',
+        categorySlug: 'drinks',
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'drk-6',
+        name: 'Blue Ocean Curacao Cooler',
+        description: 'Sparkling lemonade infused with citrus blue curacao syrup, crushed ice, and mint sprigs.',
+        price: 139,
+        rating: 4.7,
+        reviews: 140,
+        prepTime: '5-10 min',
+        badge: 'Cooler',
+        isVeg: true,
+        category: 'Drinks & Shakes',
+        categorySlug: 'drinks',
+        image: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'drk-7',
+        name: 'Royal Kesar Badam Milk (Chilled)',
+        description: 'Traditional slow-cooked milk infused with pure Kashmiri saffron strands, crushed almonds, and cardamom.',
+        price: 149,
+        rating: 4.9,
+        reviews: 260,
+        prepTime: '5 min',
+        badge: 'Traditional',
+        isVeg: true,
+        category: 'Drinks & Shakes',
+        categorySlug: 'drinks',
+        image: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'drk-8',
+        name: 'Wild Berry Bliss Milkshake',
+        description: 'Real strawberries, blueberries, and blackberries blended with creamy vanilla ice cream.',
+        price: 189,
+        rating: 4.8,
+        reviews: 210,
+        prepTime: '5-10 min',
+        badge: 'Berry Special',
+        isVeg: true,
+        category: 'Drinks & Shakes',
+        categorySlug: 'drinks',
+        image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  }
+};
+
+export const RESTAURANTS_DATA = [
+  {
+    id: 1,
+    name: 'Punjab Grill & Dhaba',
+    cuisine: 'North Indian • Mughlai • Tandoor',
+    rating: 4.9,
+    deliveryTime: '25-35 min',
+    priceForTwo: '₹500 for two',
+    image: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 2,
+    name: 'Bawarchi Biryani House',
+    cuisine: 'Hyderabadi • Biryani • Kebabs',
+    rating: 4.8,
+    deliveryTime: '30-40 min',
+    priceForTwo: '₹450 for two',
+    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 3,
+    name: 'Pizza Paradiso & Bakery',
+    cuisine: 'Italian • Gourmet Pizza • Pasta',
+    rating: 4.7,
+    deliveryTime: '20-30 min',
+    priceForTwo: '₹400 for two',
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 4,
+    name: 'The Burger Club',
+    cuisine: 'Burgers • Fast Food • Shakes',
+    rating: 4.8,
+    deliveryTime: '15-25 min',
+    priceForTwo: '₹350 for two',
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 5,
+    name: 'Dragon Wok Kitchen',
+    cuisine: 'Chinese • Dim Sums • Noodles',
+    rating: 4.6,
+    deliveryTime: '25-35 min',
+    priceForTwo: '₹400 for two',
+    image: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 6,
+    name: 'Mithai & Sweet Treat Cafe',
+    cuisine: 'Desserts • Traditional Sweets • Beverages',
+    rating: 4.9,
+    deliveryTime: '15-20 min',
+    priceForTwo: '₹250 for two',
+    image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 7,
+    name: 'Dosa Corner & South Express',
+    cuisine: 'South Indian • Filter Coffee • Tiffin',
+    rating: 4.8,
+    deliveryTime: '20-30 min',
+    priceForTwo: '₹300 for two',
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 8,
+    name: 'Tokyo Sushi & Asian Bar',
+    cuisine: 'Japanese • Sushi • Ramen',
+    rating: 4.9,
+    deliveryTime: '30-40 min',
+    priceForTwo: '₹700 for two',
+    image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    id: 9,
+    name: 'Chai Point & Street Bites',
+    cuisine: 'Street Food • Chai • Snacks',
+    rating: 4.7,
+    deliveryTime: '15-20 min',
+    priceForTwo: '₹200 for two',
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+  }
+];
+
+// Helper to get all food items in a flat array
+export const getAllFoodItems = () => {
+  const items = [];
+  const seenIds = new Set();
+  
+  Object.keys(CATEGORY_DATA).forEach((catKey) => {
+    const cat = CATEGORY_DATA[catKey];
+    if (cat.items && Array.isArray(cat.items)) {
+      cat.items.forEach((item) => {
+        if (!seenIds.has(item.id)) {
+          seenIds.add(item.id);
+          items.push({
+            ...item,
+            category: item.category || cat.name,
+            categorySlug: item.categorySlug || catKey,
+          });
+        }
+      });
+    }
+  });
+  
+  return items;
+};
+
+// Helper to construct fallback data for any category
+export const getFallbackCategory = (slug) => {
+  const cleanSlug = slug ? slug.toLowerCase().trim() : 'food';
+  
+  if (cleanSlug === 'all' || cleanSlug === 'search' || cleanSlug === 'menu') {
+    return {
+      name: 'All Dishes',
+      icon: '🍽️',
+      tagline: 'Explore our complete mouthwatering menu',
+      description: 'Discover all delicious pizzas, burgers, biryanis, authentic curries, rolls, and desserts crafted for you.',
+      items: getAllFoodItems(),
+    };
+  }
+
+  if (CATEGORY_DATA[cleanSlug]) {
+    return CATEGORY_DATA[cleanSlug];
+  }
+  
+  // Format slug to readable Title
+  const formattedName = cleanSlug.charAt(0).toUpperCase() + cleanSlug.slice(1);
+  return {
+    name: formattedName,
+    icon: '🍽️',
+    tagline: `Fresh & Delicious ${formattedName} selections`,
+    description: `Discover top-rated ${formattedName} dishes curated by our culinary experts, prepared with the finest ingredients and delivered hot.`,
+    items: [
+      {
+        id: `${cleanSlug}-1`,
+        name: `Special ${formattedName} Platter`,
+        description: `Our chef's signature ${formattedName} recipe crafted with seasonal ingredients and traditional spices.`,
+        price: 299,
+        rating: 4.8,
+        reviews: 120,
+        prepTime: '20-25 min',
+        badge: 'Chef Special',
+        isVeg: true,
+        category: formattedName,
+        categorySlug: cleanSlug,
+        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: `${cleanSlug}-2`,
+        name: `Classic ${formattedName} Delight`,
+        description: `A crowd favorite with rich authentic flavors and satisfying portions.`,
+        price: 249,
+        rating: 4.7,
+        reviews: 85,
+        prepTime: '15-20 min',
+        badge: 'Popular',
+        isVeg: false,
+        category: formattedName,
+        categorySlug: cleanSlug,
+        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  };
+};
+
+// Global Live Search query helper
+export const searchFoodAndRestaurants = (term) => {
+  if (!term || typeof term !== 'string' || term.trim() === '') {
+    return { foods: [], categories: [], restaurants: [] };
+  }
+
+  const query = term.toLowerCase().trim();
+
+  const allFoods = getAllFoodItems();
+  const matchedFoods = allFoods.filter((food) =>
+    food.name.toLowerCase().includes(query) ||
+    (food.description && food.description.toLowerCase().includes(query)) ||
+    (food.category && food.category.toLowerCase().includes(query))
+  );
+
+  const matchedCategories = Object.keys(CATEGORY_DATA)
+    .map((key) => ({ slug: key, ...CATEGORY_DATA[key] }))
+    .filter((cat) =>
+      cat.name.toLowerCase().includes(query) ||
+      cat.slug.toLowerCase().includes(query)
+    );
+
+  const matchedRestaurants = RESTAURANTS_DATA.filter((res) =>
+    res.name.toLowerCase().includes(query) ||
+    res.cuisine.toLowerCase().includes(query)
+  );
+
+  return {
+    foods: matchedFoods.slice(0, 6),
+    categories: matchedCategories.slice(0, 4),
+    restaurants: matchedRestaurants.slice(0, 3),
+    totalMatches: matchedFoods.length + matchedCategories.length + matchedRestaurants.length,
+  };
+};
