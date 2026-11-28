@@ -146,4 +146,22 @@ export const ordersApi = {
   },
 };
 
+// ---------------------------------------------------------------------------
+// Customer Reviews API endpoints
+// ---------------------------------------------------------------------------
+export const reviewsApi = {
+  getAll: async () => {
+    const response = await api.get('/api/reviews');
+    return response.data;
+  },
+  create: async (reviewData) => {
+    const response = await api.post('/api/reviews', reviewData);
+    return response.data;
+  },
+  remove: async (reviewId) => {
+    const response = await api.delete(`/api/reviews/${reviewId}`);
+    return response.data;
+  },
+};
+
 export default api;

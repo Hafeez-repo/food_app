@@ -2,7 +2,7 @@ import logging
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from database.connection import Base, SessionLocal, engine
-from models.models import Category, Food, Restaurant
+from models.models import Category, Food, Restaurant, Review
 
 logger = logging.getLogger("database.seed")
 
@@ -1072,6 +1072,32 @@ def _seed_catalog(db: Session) -> None:
         db.commit()
         logger.info("Default foods seeded (%d items).", len(DEFAULT_FOODS))
 
+    if db.query(Review).count() == 0:
+        sample_reviews = [
+            Review(
+                customer_name="Aarav Sharma",
+                rating=5,
+                dish_name="Hyderabadi Dum Chicken Biryani",
+                comment="Super fast delivery and the biryani was piping hot with authentic saffron aroma. Best food delivery experience!",
+            ),
+            Review(
+                customer_name="Priya Nair",
+                rating=5,
+                dish_name="Margherita Supreme",
+                comment="Crust was crispy and fresh mozzarella tasted amazing. Ordered twice this week already!",
+            ),
+            Review(
+                customer_name="Karthik Raj",
+                rating=4,
+                dish_name="Classic Smash Cheeseburger",
+                comment="Juicy patty and great packaging—fries stayed crisp too. Will definitely order again.",
+            ),
+        ]
+        for rev in sample_reviews:
+            db.add(rev)
+        db.commit()
+        logger.info("Default customer reviews seeded.")
+
 
 def apply_postgres_rls(target_engine) -> None:
     """Enable RLS on all public tables in Supabase PostgreSQL and permit read-only catalog access."""
@@ -1086,8 +1112,9 @@ def apply_postgres_rls(target_engine) -> None:
         "cart_items",
         "orders",
         "order_items",
+        "reviews",
     ]
-    public_read_tables = ["categories", "restaurants", "foods"]
+    public_read_tables = ["categories", "restaurants", "foods", "reviews"]
 
     with target_engine.begin() as conn:
         for tbl in all_tables:
