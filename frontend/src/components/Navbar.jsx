@@ -1,12 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, ShoppingCart, User, X, ChevronRight, Star, Plus, Check } from 'lucide-react';
+import { Search, ShoppingCart, User, X, ChevronRight, Star, Plus, Check, LogOut, Package } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import { searchFoodAndRestaurants } from '../data/foodData';
 
 const Navbar = () => {
   const { totalItemsCount, addToCart } = useCart();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState({ foods: [], categories: [], restaurants: [], totalMatches: 0 });
@@ -319,26 +326,56 @@ const Navbar = () => {
               )}
             </Link>
 
-            <div className="hidden sm:flex items-center space-x-3">
-              <Link
-                to="/login"
-                className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-semibold transition-colors"
-              >
-                Log In
-              </Link>
-              <Link
-                to="/register"
-                className="bg-primary text-white hover:bg-primaryHover px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
-              >
-                Sign Up
-              </Link>
-            </div>
+            {user ? (
+              <div className="hidden sm:flex items-center space-x-2">
+                <Link
+                  to="/orders"
+                  className="flex items-center gap-1.5 text-gray-600 hover:text-primary px-3 py-2 text-sm font-semibold transition-colors"
+                  title="My Orders"
+                >
+                  <Package className="w-4 h-4" />
+                  <span className="hidden lg:inline">Orders</span>
+                </Link>
+                <span className="text-sm font-bold text-gray-700 px-2 py-1 bg-orange-50 rounded-full max-w-[120px] truncate">
+                  👋 {user.name.split(' ')[0]}
+                </span>
+                <button
+                  onClick={handleLogout}
+                  className="flex items-center gap-1.5 text-gray-500 hover:text-red-500 px-3 py-2 text-sm font-semibold transition-colors"
+                  title="Log out"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span className="hidden lg:inline">Logout</span>
+                </button>
+              </div>
+            ) : (
+              <div className="hidden sm:flex items-center space-x-3">
+                <Link
+                  to="/login"
+                  className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-semibold transition-colors"
+                >
+                  Log In
+                </Link>
+                <Link
+                  to="/register"
+                  className="bg-primary text-white hover:bg-primaryHover px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                >
+                  Sign Up
+                </Link>
+              </div>
+            )}
 
-            {/* Mobile menu button */}
+            {/* Mobile user icon */}
             <div className="sm:hidden flex items-center">
-              <Link to="/login" className="text-gray-600 hover:text-primary p-2">
-                <User className="h-6 w-6" />
-              </Link>
+              {user ? (
+                <button onClick={handleLogout} className="text-gray-600 hover:text-red-500 p-2" title="Logout">
+                  <LogOut className="h-5 w-5" />
+                </button>
+              ) : (
+                <Link to="/login" className="text-gray-600 hover:text-primary p-2">
+                  <User className="h-6 w-6" />
+                </Link>
+              )}
             </div>
           </div>
         </div>

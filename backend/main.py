@@ -5,6 +5,8 @@ from sqlalchemy.orm import Session
 from routes.restaurants import router as restaurants_router
 from routes.foods import router as foods_router
 from routes.orders import router as orders_router
+from routes.auth import router as auth_router
+from routes.cart import router as cart_router
 from database.seed import init_db
 from database.connection import get_db, DB_TYPE, engine
 from models.models import Restaurant, Category, User, Order
@@ -17,7 +19,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Food Delivery API", lifespan=lifespan)
 
-# Configure CORS for React frontend
+# Configure CORS for React frontend (dev + production Vercel URLs)
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -28,12 +30,14 @@ origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_origin_regex=r"^http://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_origin_regex=r"https://.*\.vercel\.app$|^http://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+app.include_router(auth_router)
+app.include_router(cart_router)
 app.include_router(restaurants_router)
 app.include_router(foods_router)
 app.include_router(orders_router)

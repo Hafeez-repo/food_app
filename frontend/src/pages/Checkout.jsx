@@ -15,14 +15,16 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import { ordersApi } from '../services/api';
 
 const Checkout = () => {
   const { cartItems, subtotal, clearCart } = useCart();
+  const { user } = useAuth();
 
   const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
+    fullName: user?.name || '',
+    email: user?.email || '',
     phone: '',
     address: '',
     city: '',
@@ -60,26 +62,21 @@ const Checkout = () => {
         : formData.address;
 
       const orderPayload = {
-        customer_name: formData.fullName.trim() || 'Valued Customer',
+        customer_name: formData.fullName.trim() || user?.name || 'Valued Customer',
+        customer_email: formData.email.trim() || user?.email || '',
         customer_address: fullAddress.trim() || 'Not Provided',
         customer_phone: formData.phone.trim() || 'Not Provided',
-        items: cartItems.map((item) => ({
-          id: item.id,
-          name: item.name,
-          price: typeof item.price === 'number' ? item.price : parseFloat(item.price),
-          quantity: item.quantity,
-          image: item.image,
-          restaurant: item.restaurant,
-        })),
-        total_amount: parseFloat(total.toFixed(2)),
-        user_id: null,
+        delivery_notes: formData.deliveryNotes.trim(),
+        payment_method: formData.paymentMethod,
       };
 
       const response = await ordersApi.create(orderPayload);
 
-      const realOrderId = response.order_id
-        ? `FE-${response.order_id.toString().padStart(6, '0')}`
-        : `FE-${Math.floor(100000 + Math.random() * 900000)}`;
+      const realOrderId = response.order_number || (
+        response.order_id
+          ? `FE-${response.order_id.toString().padStart(6, '0')}`
+          : `FE-${Math.floor(100000 + Math.random() * 900000)}`
+      );
 
       const orderSummary = {
         orderId: realOrderId,

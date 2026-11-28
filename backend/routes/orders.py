@@ -1,103 +1,196 @@
-import json
-from typing import List, Optional
+"""
+Orders routes — placing and retrieving orders.
+All endpoints require a valid JWT (logged-in user).
+"""
+from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
+
 from database.connection import get_db
-from models.models import Order
+from models.models import CartItem, Food, Order, OrderItem, User
+from routes.auth import get_current_user
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
 
-class OrderItem(BaseModel):
-    id: Optional[int] = None
-    name: str
-    price: float
-    quantity: int
+_DELIVERY_FEE = 49.0
+_TAX_RATE = 0.05
+
+
+# ---------------------------------------------------------------------------
+# Schemas
+# ---------------------------------------------------------------------------
 
 class OrderCreate(BaseModel):
     customer_name: str
+    customer_email: str
     customer_address: str
     customer_phone: str
-    items: List[dict]
-    total_amount: float
-    user_id: Optional[int] = None
+    delivery_notes: str = ""
+    payment_method: str = "card"  # 'card' | 'cash' | 'upi'
 
-@router.get("")
-def get_all_orders(db: Session = Depends(get_db)):
-    """Retrieve all orders from the database."""
-    if db is None:
-        raise HTTPException(status_code=500, detail="Database connection unavailable")
-    
-    orders = db.query(Order).order_by(Order.created_at.desc()).all()
-    results = []
-    for order in orders:
-        items = []
-        try:
-            items = json.loads(order.items_json) if order.items_json else []
-        except Exception:
-            items = order.items_json
-        
-        results.append({
-            "id": order.id,
-            "customer_name": order.customer_name,
-            "customer_address": order.customer_address,
-            "customer_phone": order.customer_phone,
-            "items": items,
-            "total_amount": order.total_amount,
-            "status": order.status,
-            "created_at": order.created_at.isoformat() if order.created_at else None,
-        })
-    return results
 
-@router.get("/{order_id}")
-def get_order_by_id(order_id: int, db: Session = Depends(get_db)):
-    """Retrieve a single order by ID."""
-    if db is None:
-        raise HTTPException(status_code=500, detail="Database connection unavailable")
-    
-    order = db.query(Order).filter(Order.id == order_id).first()
-    if not order:
-        raise HTTPException(status_code=404, detail="Order not found")
-    
-    items = []
-    try:
-        items = json.loads(order.items_json) if order.items_json else []
-    except Exception:
-        items = order.items_json
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
 
+def _serialize_order(order: Order) -> dict:
     return {
         "id": order.id,
+        "order_number": order.order_number,
+        "user_id": order.user_id,
         "customer_name": order.customer_name,
+        "customer_email": order.customer_email,
         "customer_address": order.customer_address,
         "customer_phone": order.customer_phone,
-        "items": items,
+        "delivery_notes": order.delivery_notes,
+        "payment_method": order.payment_method,
+        "payment_status": order.payment_status,
+        "subtotal": order.subtotal,
+        "delivery_fee": order.delivery_fee,
+        "tax_amount": order.tax_amount,
         "total_amount": order.total_amount,
         "status": order.status,
         "created_at": order.created_at.isoformat() if order.created_at else None,
+        "items": [
+            {
+                "id": oi.id,
+                "food_id": oi.food_id,
+                "food_name": oi.food_name,
+                "restaurant_name": oi.restaurant_name,
+                "unit_price": oi.unit_price,
+                "quantity": oi.quantity,
+                "line_total": oi.line_total,
+                "image": oi.image,
+            }
+            for oi in order.items
+        ],
     }
 
-@router.post("")
-def create_order(order_data: OrderCreate, db: Session = Depends(get_db)):
-    """Create a new order in the database."""
+
+# ---------------------------------------------------------------------------
+# Routes
+# ---------------------------------------------------------------------------
+
+@router.post("", status_code=201)
+def create_order(
+    body: OrderCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """
+    Create a new order from the current user's cart.
+    Cart must not be empty. Cart is cleared after a successful order.
+    """
     if db is None:
-        raise HTTPException(status_code=500, detail="Database connection unavailable")
-    
+        raise HTTPException(status_code=503, detail="Database unavailable")
+
+    # Fetch cart
+    cart_items: List[CartItem] = (
+        db.query(CartItem)
+        .filter(CartItem.user_id == current_user.id)
+        .all()
+    )
+    if not cart_items:
+        raise HTTPException(
+            status_code=400,
+            detail="Your cart is empty. Add items before placing an order.",
+        )
+
+    # Calculate totals
+    subtotal = sum(ci.food.price * ci.quantity for ci in cart_items if ci.food)
+    tax = round(subtotal * _TAX_RATE, 2)
+    total = round(subtotal + _DELIVERY_FEE + tax, 2)
+
+    # Create order header
     new_order = Order(
-        customer_name=order_data.customer_name,
-        customer_address=order_data.customer_address,
-        customer_phone=order_data.customer_phone,
-        items_json=json.dumps(order_data.items),
-        total_amount=order_data.total_amount,
-        user_id=order_data.user_id,
+        order_number="FE-PENDING",  # updated after flush gives us the PK
+        user_id=current_user.id,
+        customer_name=body.customer_name.strip(),
+        customer_email=body.customer_email.strip().lower(),
+        customer_address=body.customer_address.strip(),
+        customer_phone=body.customer_phone.strip(),
+        delivery_notes=body.delivery_notes.strip(),
+        payment_method=body.payment_method,
+        payment_status="Paid" if body.payment_method in ("card", "upi") else "COD",
+        subtotal=round(subtotal, 2),
+        delivery_fee=_DELIVERY_FEE,
+        tax_amount=tax,
+        total_amount=total,
         status="Pending",
     )
     db.add(new_order)
+    db.flush()  # get new_order.id without committing
+
+    # Set human-readable order number
+    new_order.order_number = f"FE-{new_order.id:06d}"
+
+    # Create order items (denormalised for history accuracy)
+    for ci in cart_items:
+        food: Food = ci.food
+        if not food:
+            continue
+        restaurant_name = (
+            food.restaurant_rel.name if food.restaurant_rel else "Foodie Partner"
+        )
+        oi = OrderItem(
+            order_id=new_order.id,
+            food_id=food.id,
+            food_name=food.name,
+            restaurant_name=restaurant_name,
+            unit_price=food.price,
+            quantity=ci.quantity,
+            line_total=round(food.price * ci.quantity, 2),
+            image=food.image,
+        )
+        db.add(oi)
+
+    # Clear the cart
+    db.query(CartItem).filter(CartItem.user_id == current_user.id).delete(
+        synchronize_session=False
+    )
+
     db.commit()
     db.refresh(new_order)
-    
+
     return {
-        "message": "Order created successfully",
+        "message": "Order placed successfully!",
         "order_id": new_order.id,
+        "order_number": new_order.order_number,
         "status": new_order.status,
         "total_amount": new_order.total_amount,
+        "estimated_delivery": "30-40 mins",
     }
+
+
+@router.get("")
+def get_my_orders(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Return all orders belonging to the authenticated user (newest first)."""
+    orders = (
+        db.query(Order)
+        .filter(Order.user_id == current_user.id)
+        .order_by(Order.created_at.desc())
+        .all()
+    )
+    return [_serialize_order(o) for o in orders]
+
+
+@router.get("/{order_id}")
+def get_order_by_id(
+    order_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Return a single order if it belongs to the authenticated user."""
+    order = (
+        db.query(Order)
+        .filter(Order.id == order_id, Order.user_id == current_user.id)
+        .first()
+    )
+    if not order:
+        raise HTTPException(status_code=404, detail="Order not found.")
+    return _serialize_order(order)
