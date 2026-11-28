@@ -80,6 +80,7 @@ const Checkout = () => {
 
       const orderSummary = {
         orderId: realOrderId,
+        orderNumericId: response.order_id,
         items: [...cartItems],
         total: total,
         customer: { ...formData },
@@ -188,9 +189,18 @@ const Checkout = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            {orderPlaced.orderNumericId && (
+              <Link
+                to={`/track/${orderPlaced.orderNumericId}`}
+                className="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold px-8 py-3.5 rounded-full text-sm shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
+              >
+                <Truck className="w-4 h-4" />
+                Track Live Delivery Map
+              </Link>
+            )}
             <Link
               to="/"
-              className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primaryHover text-white font-bold px-8 py-3.5 rounded-full text-sm shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 text-white font-bold px-8 py-3.5 rounded-full text-sm shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5"
             >
               <ShoppingBag className="w-4 h-4" />
               Order More Food

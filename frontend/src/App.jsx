@@ -9,6 +9,7 @@ import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import OrderHistory from './pages/OrderHistory';
+import TrackOrder from './pages/TrackOrder';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
@@ -63,6 +64,14 @@ function AppRoutes() {
             element={
               <PrivateRoute>
                 <OrderHistory />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/track/:orderId"
+            element={
+              <PrivateRoute>
+                <TrackOrder />
               </PrivateRoute>
             }
           />

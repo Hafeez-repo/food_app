@@ -72,6 +72,12 @@ const OrderHistory = () => {
                   <span className="text-base font-extrabold text-primary">{order.order_number}</span>
                 </div>
                 <div className="flex items-center gap-3">
+                  <Link
+                    to={`/track/${order.id}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 bg-orange-50 hover:bg-orange-100 text-primary border border-orange-200 rounded-full text-xs font-bold transition-colors"
+                  >
+                    <span>📍 Track Order</span>
+                  </Link>
                   <span
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${
                       statusColors[order.status] || 'bg-gray-50 text-gray-600 border-gray-200'
