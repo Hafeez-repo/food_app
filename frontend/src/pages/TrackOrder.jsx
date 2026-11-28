@@ -232,11 +232,10 @@ const TrackOrder = () => {
       scrollWheelZoom: false,
     }).setView(RESTAURANT_COORD, 13);
 
-    // Swiggy/Instamart Clean Street Vector Tiles (CartoDB Voyager)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://carto.com/">CARTO</a> &copy; OpenStreetMap',
+    // 100% Free OpenStreetMap Clean Street Tiles (Zero watermark, No API Key required)
+    L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
-      subdomains: 'abcd',
     }).addTo(map);
 
     // Swiggy-Style Custom HTML Markers
@@ -457,7 +456,7 @@ const TrackOrder = () => {
                   </span>
                 </div>
                 <span className="text-[11px] font-semibold text-gray-400">
-                  Real Street Trajectory • CartoDB Clean Roads
+                  Real Street Trajectory • OpenStreetMap
                 </span>
               </div>
             </div>
