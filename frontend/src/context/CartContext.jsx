@@ -57,113 +57,102 @@ export const CartProvider = ({ children }) => {
   }, [cartItems, user]);
 
   // -------------------------------------------------------------------------
-  // Add item — DB (logged in) or local (guest)
+  // Add item — Optimistic UI update (Instant feedback, zero latency)
   // -------------------------------------------------------------------------
   const addToCart = useCallback(
     async (item, quantityToAdd = 1) => {
+      const foodId = item.id || item.food_id;
+      const parsedPrice = typeof item.price === 'number' ? item.price : parseFloat(item.price) || 0;
+      const restaurantName = item.restaurant || item.category || 'Foodie Partner';
+
+      // 1. Immediately update UI state (Optimistic: 0ms latency)
+      setCartItems((prev) => {
+        const idx = prev.findIndex((i) => i.id === foodId || i.food_id === foodId);
+        if (idx > -1) {
+          const updated = [...prev];
+          updated[idx] = { ...updated[idx], quantity: updated[idx].quantity + quantityToAdd };
+          return updated;
+        }
+        return [
+          ...prev,
+          {
+            id: foodId,
+            food_id: foodId,
+            name: item.name,
+            price: parsedPrice,
+            image: item.image,
+            restaurant: restaurantName,
+            category: item.category,
+            quantity: quantityToAdd,
+          },
+        ];
+      });
+
+      // 2. Synchronize with backend asynchronously in background if user is logged in
       if (user && token) {
         try {
-          await cartApi.addToCart(item.id || item.food_id, quantityToAdd);
-          // Refresh from DB for consistency
-          const items = await cartApi.getCart();
-          setCartItems(
-            items.map((ci) => ({
-              id: ci.food_id,
-              food_id: ci.food_id,
-              name: ci.name,
-              price: ci.price,
-              image: ci.image,
-              restaurant: ci.restaurant,
-              category: ci.category,
-              quantity: ci.quantity,
-            }))
-          );
+          await cartApi.addToCart(foodId, quantityToAdd);
         } catch (err) {
-          console.error('[Cart] addToCart failed', err);
-          throw err;
+          console.error('[Cart] Background sync failed', err);
+          // If network error, we can silently log or rollback if desired
         }
-      } else {
-        // Guest — local only
-        setCartItems((prev) => {
-          const idx = prev.findIndex((i) => i.id === item.id);
-          if (idx > -1) {
-            const updated = [...prev];
-            updated[idx] = { ...updated[idx], quantity: updated[idx].quantity + quantityToAdd };
-            return updated;
-          }
-          return [
-            ...prev,
-            {
-              id: item.id,
-              food_id: item.id,
-              name: item.name,
-              price: typeof item.price === 'number' ? item.price : parseFloat(item.price) || 0,
-              image: item.image,
-              restaurant: item.restaurant || item.category || 'Foodie Partner',
-              quantity: quantityToAdd,
-            },
-          ];
-        });
       }
     },
     [user, token]
   );
 
   // -------------------------------------------------------------------------
-  // Update quantity
+  // Update quantity — Optimistic UI update
   // -------------------------------------------------------------------------
   const updateQuantity = useCallback(
     async (itemId, newQuantity) => {
       if (newQuantity <= 0) {
         return removeFromCart(itemId);
       }
+      // Instant UI update
+      setCartItems((prev) =>
+        prev.map((i) => (i.id === itemId || i.food_id === itemId ? { ...i, quantity: newQuantity } : i))
+      );
       if (user && token) {
         try {
           await cartApi.updateCartItem(itemId, newQuantity);
-          setCartItems((prev) =>
-            prev.map((i) => (i.id === itemId ? { ...i, quantity: newQuantity } : i))
-          );
         } catch (err) {
-          console.error('[Cart] updateQuantity failed', err);
+          console.error('[Cart] updateQuantity sync failed', err);
         }
-      } else {
-        setCartItems((prev) =>
-          prev.map((i) => (i.id === itemId ? { ...i, quantity: newQuantity } : i))
-        );
       }
     },
     [user, token]
   );
 
   // -------------------------------------------------------------------------
-  // Remove single item
+  // Remove single item — Optimistic UI update
   // -------------------------------------------------------------------------
   const removeFromCart = useCallback(
     async (itemId) => {
+      setCartItems((prev) => prev.filter((i) => i.id !== itemId && i.food_id !== itemId));
       if (user && token) {
         try {
           await cartApi.removeCartItem(itemId);
         } catch (err) {
-          console.error('[Cart] removeFromCart failed', err);
+          console.error('[Cart] removeFromCart sync failed', err);
         }
       }
-      setCartItems((prev) => prev.filter((i) => i.id !== itemId));
     },
     [user, token]
   );
 
   // -------------------------------------------------------------------------
-  // Clear entire cart
+  // Clear entire cart — Optimistic UI update
   // -------------------------------------------------------------------------
   const clearCart = useCallback(async () => {
+    setCartItems([]);
     if (user && token) {
       try {
         await cartApi.clearCart();
       } catch (err) {
-        console.error('[Cart] clearCart failed', err);
+        console.error('[Cart] clearCart sync failed', err);
       }
     }
-    setCartItems([]);
   }, [user, token]);
 
   // -------------------------------------------------------------------------

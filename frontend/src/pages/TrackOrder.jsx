@@ -217,7 +217,7 @@ const TrackOrder = () => {
     return () => clearInterval(interval);
   }, [progress, roadCoordinates]);
 
-  // 6. Initialize Leaflet Map with Swiggy/Instamart Clean Vector CartoDB Tiles
+  // 6. Initialize Leaflet Map with Clean OpenStreetMap Tiles
   useEffect(() => {
     if (loading || !mapContainerRef.current) return;
 
@@ -226,7 +226,6 @@ const TrackOrder = () => {
       mapInstanceRef.current = null;
     }
 
-    // Swiggy clean center point
     const map = L.map(mapContainerRef.current, {
       zoomControl: true,
       scrollWheelZoom: false,
@@ -238,9 +237,9 @@ const TrackOrder = () => {
       maxZoom: 19,
     }).addTo(map);
 
-    // Swiggy-Style Custom HTML Markers
-    const createSwiggyMarker = (emoji, label, sublabel, color) => L.divIcon({
-      className: 'swiggy-custom-marker',
+    // Custom Clean FoodieExpress Markers
+    const createLocationMarker = (emoji, label, sublabel, color) => L.divIcon({
+      className: 'foodie-location-marker',
       html: `
         <div style="display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%); pointer-events: none;">
           <div style="background: white; border: 1.5px solid ${color}; padding: 3px 10px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); text-align: center; margin-bottom: 3px;">
@@ -258,22 +257,22 @@ const TrackOrder = () => {
 
     // Marker 1: Restaurant (Orange Pin)
     L.marker(RESTAURANT_COORD, {
-      icon: createSwiggyMarker('🍳', 'Demo Restaurant', 'Kitchen Hub', '#ea580c'),
+      icon: createLocationMarker('🍳', 'Demo Restaurant', 'Kitchen Hub', '#ea580c'),
     }).addTo(map);
 
     // Marker 2: Customer Address (Green Pin)
     L.marker(CUSTOMER_COORD, {
-      icon: createSwiggyMarker('🏠', 'Your Home', 'Delivery Point', '#10b981'),
+      icon: createLocationMarker('🏠', 'Your Home', 'Delivery Point', '#10b981'),
     }).addTo(map);
 
-    // Marker 3: Instamart / Swiggy Pulsing Moving Vehicle Marker
+    // Marker 3: Moving Delivery Vehicle Marker
     const { pos: initialPos, angle: initialAngle } = getPositionAndBearingAtProgress(progress, roadCoordinates);
 
     const bikeIcon = L.divIcon({
-      className: 'swiggy-bike-marker',
+      className: 'delivery-vehicle-marker',
       html: `
         <div style="position: relative; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; transform: translate(-50%, -50%);">
-          <!-- Swiggy Pulse Radar Ring -->
+          <!-- Pulse Ring -->
           <div style="position: absolute; width: 48px; height: 48px; border-radius: 50%; background: rgba(59, 130, 246, 0.25); animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
           <!-- Vehicle Disc with Rotating Angle -->
           <div style="position: relative; width: 40px; height: 40px; background: #2563eb; border: 3px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5); transform: rotate(${initialAngle}deg); transition: transform 0.4s ease;">
@@ -311,7 +310,7 @@ const TrackOrder = () => {
       routePolylineRef.current.remove();
     }
 
-    // Outer glow for Swiggy aesthetic road outline
+    // Outer glow for road trajectory outline
     L.polyline(roadCoordinates, {
       color: '#fb923c',
       weight: 8,
@@ -378,10 +377,10 @@ const TrackOrder = () => {
             <ArrowLeft className="w-4 h-4" /> Back to My Orders
           </Link>
 
-          {/* Swiggy / Instamart Live Badge */}
+          {/* Live Delivery Status Badge */}
           <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-black px-3.5 py-1.5 rounded-full shadow-sm">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
-            LIVE SWIGGY-STYLE ROAD TRACKING
+            LIVE GPS ROAD NAVIGATION
           </div>
         </div>
 
@@ -396,7 +395,7 @@ const TrackOrder = () => {
             </p>
           </div>
 
-          {/* Swiggy Style Floating Live ETA Banner */}
+          {/* Floating Live ETA Banner */}
           <div className="bg-white rounded-3xl px-6 py-3.5 shadow-soft border border-orange-100 flex items-center gap-4">
             <div className="p-3 bg-gradient-to-br from-orange-500 to-amber-500 text-white rounded-2xl shadow-md">
               <Clock className="w-6 h-6" />
@@ -419,7 +418,7 @@ const TrackOrder = () => {
         {/* Main Grid: Live Map on Left, Delivery Info & Timeline on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* Left Column: Interactive Swiggy Style Real Road Map */}
+          {/* Left Column: Interactive Real Road Map */}
           <div className="lg:col-span-8 space-y-6">
             <div className="bg-white rounded-3xl shadow-soft border border-gray-100 overflow-hidden relative">
               
@@ -442,7 +441,7 @@ const TrackOrder = () => {
                 className="bg-slate-100 z-0"
               />
 
-              {/* Swiggy Style Route Legend Bar */}
+              {/* Route Legend Bar */}
               <div className="p-4 bg-gray-50/90 border-t border-gray-100 flex flex-wrap items-center justify-between text-xs text-gray-700 gap-3">
                 <div className="flex items-center gap-4">
                   <span className="flex items-center gap-1.5 font-bold">
