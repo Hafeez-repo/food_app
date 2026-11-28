@@ -281,30 +281,6 @@ const TrackOrder = () => {
   const remainingMinutes = Math.max(0, Math.ceil((1 - progress) * 18));
   const currentStatus = STATUS_STEPS[currentStatusIndex];
 
-  // Control Handlers (Must actually work)
-  const handleStart = () => {
-    if (progress >= 1.0) setProgress(0);
-    setIsRunning(true);
-  };
-
-  const handlePause = () => setIsRunning(false);
-  const handleResume = () => setIsRunning(true);
-
-  const handleComplete = () => {
-    setProgress(1.0);
-    setIsRunning(false);
-    setCurrentStatusIndex(6); // Delivered
-  };
-
-  const handleRestart = () => {
-    setProgress(0.05);
-    setIsRunning(true);
-    setCurrentStatusIndex(0);
-    if (mapInstanceRef.current) {
-      mapInstanceRef.current.setView(ROUTE_COORDINATES[0], 14);
-    }
-  };
-
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[70vh]">
@@ -399,70 +375,7 @@ const TrackOrder = () => {
                     <span className="w-3 h-3 rounded-full bg-emerald-600 inline-block" /> Destination
                   </span>
                 </div>
-                <span className="text-gray-400 font-medium">Demo GPS simulation coordinates</span>
-              </div>
-            </div>
-
-            {/* Functional Delivery Control Panel */}
-            <div className="bg-white rounded-3xl p-6 shadow-soft border border-gray-100">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
-                <div>
-                  <h3 className="text-base font-extrabold text-gray-900">Delivery Control Panel</h3>
-                  <p className="text-xs text-gray-500">Interactive live simulation controls for testers & customer review</p>
-                </div>
-                <span className="text-xs font-extrabold text-primary bg-orange-50 px-3 py-1 rounded-full">
-                  Progress: {Math.round(progress * 100)}%
-                </span>
-              </div>
-
-              {/* Progress Bar */}
-              <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden mb-6">
-                <div 
-                  className="h-full bg-gradient-to-r from-orange-500 to-emerald-500 transition-all duration-300"
-                  style={{ width: `${Math.round(progress * 100)}%` }}
-                />
-              </div>
-
-              {/* Functional Action Buttons */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                <button
-                  onClick={handleStart}
-                  disabled={isRunning && progress < 1.0}
-                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white font-bold text-xs shadow-sm transition-all"
-                >
-                  <Play className="w-3.5 h-3.5" /> Start
-                </button>
-
-                <button
-                  onClick={handlePause}
-                  disabled={!isRunning || progress >= 1.0}
-                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-900 disabled:opacity-40 text-white font-bold text-xs shadow-sm transition-all"
-                >
-                  <Pause className="w-3.5 h-3.5" /> Pause
-                </button>
-
-                <button
-                  onClick={handleResume}
-                  disabled={isRunning || progress >= 1.0}
-                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-bold text-xs shadow-sm transition-all"
-                >
-                  <Play className="w-3.5 h-3.5" /> Resume
-                </button>
-
-                <button
-                  onClick={handleComplete}
-                  disabled={progress >= 1.0}
-                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold text-xs shadow-sm transition-all"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Complete
-                </button>
-
-                <button
-                  onClick={handleRestart}
-                  className="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs transition-all"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" /> Restart
-                </button>
+                <span className="text-gray-400 font-medium">Auto-simulating live GPS coordinates</span>
               </div>
             </div>
           </div>
