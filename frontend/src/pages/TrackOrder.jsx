@@ -170,9 +170,15 @@ const TrackOrder = () => {
     return () => clearInterval(interval);
   }, [isRunning, progress]);
 
-  // Initialize Leaflet Map
+  // Initialize Leaflet Map once loading finishes and DOM element is available
   useEffect(() => {
-    if (!mapContainerRef.current || mapInstanceRef.current) return;
+    if (loading || !mapContainerRef.current) return;
+
+    // Clean up previous instance if any
+    if (mapInstanceRef.current) {
+      mapInstanceRef.current.remove();
+      mapInstanceRef.current = null;
+    }
 
     const startPos = ROUTE_COORDINATES[0];
     const endPos = ROUTE_COORDINATES[ROUTE_COORDINATES.length - 1];
@@ -183,24 +189,25 @@ const TrackOrder = () => {
       scrollWheelZoom: false,
     }).setView(startPos, 14);
 
-    // OpenStreetMap Tile Layer
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    // Reliable OpenStreetMap tile provider with CartoDB Voyager fallback
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
       maxZoom: 19,
+      subdomains: 'abcd',
     }).addTo(map);
 
     // Custom Icon Creators
     const createHtmlIcon = (emoji, label, color) => L.divIcon({
       className: 'custom-leaflet-marker',
       html: `
-        <div style="display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%);">
-          <div style="background: white; border: 2px solid ${color}; padding: 4px 8px; border-radius: 999px; font-weight: 800; font-size: 11px; color: #111; box-shadow: 0 4px 10px rgba(0,0,0,0.15); white-space: nowrap; margin-bottom: 3px;">
+        <div style="display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%); pointer-events: none;">
+          <div style="background: white; border: 2px solid ${color}; padding: 3px 8px; border-radius: 999px; font-weight: 800; font-size: 11px; color: #111; box-shadow: 0 4px 10px rgba(0,0,0,0.15); white-space: nowrap; margin-bottom: 2px;">
             ${label}
           </div>
-          <div style="width: 38px; height: 38px; background: ${color}; border: 3px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
+          <div style="width: 36px; height: 36px; background: ${color}; border: 3px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);">
             ${emoji}
           </div>
-          <div style="width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid ${color};"></div>
+          <div style="width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid ${color};"></div>
         </div>
       `,
       iconSize: [0, 0],
@@ -220,7 +227,7 @@ const TrackOrder = () => {
     L.polyline(ROUTE_COORDINATES, {
       color: '#ea580c',
       weight: 5,
-      opacity: 0.8,
+      opacity: 0.85,
       dashArray: '8, 8',
     }).addTo(map);
 
@@ -229,7 +236,7 @@ const TrackOrder = () => {
     const bikeIcon = L.divIcon({
       className: 'bike-leaflet-marker',
       html: `
-        <div style="width: 44px; height: 44px; background: #2563eb; border: 3px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 6px 16px rgba(37,99,235,0.4); transform: translate(-50%, -50%); transition: all 0.3s ease;">
+        <div style="width: 44px; height: 44px; background: #2563eb; border: 3px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 6px 16px rgba(37,99,235,0.45); transform: translate(-50%, -50%);">
           🛵
         </div>
       `,
@@ -242,14 +249,25 @@ const TrackOrder = () => {
     bikeMarkerRef.current = bikeMarker;
     mapInstanceRef.current = map;
 
-    // Fit bounds to encompass the entire route
+    // Fit bounds and force Leaflet to recalculate container dimensions
     map.fitBounds(L.polyline(ROUTE_COORDINATES).getBounds(), { padding: [50, 50] });
+    
+    // Invalidate size immediately and after render tick
+    map.invalidateSize();
+    const timer = setTimeout(() => {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.invalidateSize();
+      }
+    }, 250);
 
     return () => {
-      map.remove();
-      mapInstanceRef.current = null;
+      clearTimeout(timer);
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
     };
-  }, []);
+  }, [loading]);
 
   // Update bike marker position on map smoothly as progress updates
   useEffect(() => {
@@ -364,7 +382,8 @@ const TrackOrder = () => {
               {/* Map Viewport Container */}
               <div 
                 ref={mapContainerRef} 
-                className="w-full h-[400px] sm:h-[480px] bg-gray-100 z-10"
+                style={{ height: '460px', width: '100%', minHeight: '460px', position: 'relative' }}
+                className="bg-slate-100 z-0"
               />
 
               {/* Map Footer Route Info Bar */}
