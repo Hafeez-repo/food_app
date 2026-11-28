@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, ShoppingCart, User, X, ChevronRight, Star, Plus, Check, LogOut, Package } from 'lucide-react';
+import { Search, ShoppingCart, User, X, ChevronRight, ChevronDown, Star, Plus, Check, LogOut, Package } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { searchFoodAndRestaurants } from '../data/foodData';
@@ -11,6 +11,7 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    setUserDropdownOpen(false);
     logout();
     navigate('/');
   };
@@ -18,10 +19,13 @@ const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState({ foods: [], categories: [], restaurants: [], totalMatches: 0 });
   const [isOpen, setIsOpen] = useState(false);
+  const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [addedItemFeedback, setAddedItemFeedback] = useState({});
 
   const searchContainerRef = useRef(null);
   const mobileSearchContainerRef = useRef(null);
+  const userDropdownRef = useRef(null);
+  const mobileUserDropdownRef = useRef(null);
 
   // Perform live search when searchQuery changes
   useEffect(() => {
@@ -35,7 +39,7 @@ const Navbar = () => {
     }
   }, [searchQuery]);
 
-  // Close search dropdown when clicking outside
+  // Close search and user dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -45,6 +49,15 @@ const Navbar = () => {
         !mobileSearchContainerRef.current.contains(event.target)
       ) {
         setIsOpen(false);
+      }
+
+      if (
+        userDropdownRef.current &&
+        !userDropdownRef.current.contains(event.target) &&
+        mobileUserDropdownRef.current &&
+        !mobileUserDropdownRef.current.contains(event.target)
+      ) {
+        setUserDropdownOpen(false);
       }
     };
 
@@ -327,27 +340,105 @@ const Navbar = () => {
             </Link>
 
             {user ? (
-              <div className="hidden sm:flex items-center space-x-2">
-                <Link
-                  to="/orders"
-                  className="flex items-center gap-1.5 text-gray-600 hover:text-primary px-3 py-2 text-sm font-semibold transition-colors"
-                  title="My Orders"
-                >
-                  <Package className="w-4 h-4" />
-                  <span className="hidden lg:inline">Orders</span>
-                </Link>
-                <span className="text-sm font-bold text-gray-700 px-2 py-1 bg-orange-50 rounded-full max-w-[120px] truncate">
-                  👋 {user.name.split(' ')[0]}
-                </span>
-                <button
-                  onClick={handleLogout}
-                  className="flex items-center gap-1.5 text-gray-500 hover:text-red-500 px-3 py-2 text-sm font-semibold transition-colors"
-                  title="Log out"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span className="hidden lg:inline">Logout</span>
-                </button>
-              </div>
+              <>
+                {/* Desktop: Account avatar + dropdown */}
+                <div ref={userDropdownRef} className="hidden sm:block relative">
+                  <button
+                    onClick={() => setUserDropdownOpen((prev) => !prev)}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-full border-2 transition-all duration-200 select-none ${
+                      userDropdownOpen
+                        ? 'border-primary bg-orange-50 shadow-sm'
+                        : 'border-transparent hover:border-orange-200 hover:bg-orange-50'
+                    }`}
+                    title={user.name}
+                  >
+                    {/* Avatar circle with initial */}
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center text-white font-black text-sm shadow-sm flex-shrink-0 uppercase">
+                      {user.name.charAt(0)}
+                    </div>
+                    <span className="text-sm font-bold text-gray-800 max-w-[90px] truncate hidden lg:block">
+                      {user.name.split(' ')[0]}
+                    </span>
+                    <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${userDropdownOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {/* Dropdown menu */}
+                  {userDropdownOpen && (
+                    <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50 animate-fade-in">
+                      {/* User info header */}
+                      <div className="px-4 py-3 bg-gradient-to-br from-orange-50 to-amber-50 border-b border-orange-100">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center text-white font-black text-base shadow uppercase flex-shrink-0">
+                            {user.name.charAt(0)}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-sm font-extrabold text-gray-900 truncate">{user.name}</p>
+                            <p className="text-xs text-gray-500 truncate">{user.email}</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Menu items */}
+                      <div className="p-1.5">
+                        <Link
+                          to="/orders"
+                          onClick={() => setUserDropdownOpen(false)}
+                          className="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-semibold text-gray-700 hover:text-primary hover:bg-orange-50 rounded-xl transition-colors"
+                        >
+                          <Package className="w-4 h-4 text-gray-400" />
+                          My Orders
+                        </Link>
+                        <div className="h-px bg-gray-100 my-1" />
+                        <button
+                          onClick={handleLogout}
+                          className="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-semibold text-red-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                        >
+                          <LogOut className="w-4 h-4" />
+                          Log out
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Mobile: avatar icon + dropdown */}
+                <div ref={mobileUserDropdownRef} className="sm:hidden relative">
+                  <button
+                    onClick={() => setUserDropdownOpen((prev) => !prev)}
+                    className="w-9 h-9 rounded-full bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center text-white font-black text-sm shadow uppercase"
+                    title={user.name}
+                  >
+                    {user.name.charAt(0)}
+                  </button>
+
+                  {userDropdownOpen && (
+                    <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50 animate-fade-in">
+                      <div className="px-4 py-3 bg-gradient-to-br from-orange-50 to-amber-50 border-b border-orange-100">
+                        <p className="text-sm font-extrabold text-gray-900 truncate">{user.name.split(' ')[0]}</p>
+                        <p className="text-xs text-gray-500 truncate">{user.email}</p>
+                      </div>
+                      <div className="p-1.5">
+                        <Link
+                          to="/orders"
+                          onClick={() => setUserDropdownOpen(false)}
+                          className="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-semibold text-gray-700 hover:text-primary hover:bg-orange-50 rounded-xl transition-colors"
+                        >
+                          <Package className="w-4 h-4 text-gray-400" />
+                          My Orders
+                        </Link>
+                        <div className="h-px bg-gray-100 my-1" />
+                        <button
+                          onClick={handleLogout}
+                          className="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-semibold text-red-500 hover:text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                        >
+                          <LogOut className="w-4 h-4" />
+                          Log out
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </>
             ) : (
               <div className="hidden sm:flex items-center space-x-3">
                 <Link
@@ -365,18 +456,14 @@ const Navbar = () => {
               </div>
             )}
 
-            {/* Mobile user icon */}
-            <div className="sm:hidden flex items-center">
-              {user ? (
-                <button onClick={handleLogout} className="text-gray-600 hover:text-red-500 p-2" title="Logout">
-                  <LogOut className="h-5 w-5" />
-                </button>
-              ) : (
+            {/* Mobile guest icon */}
+            {!user && (
+              <div className="sm:hidden flex items-center">
                 <Link to="/login" className="text-gray-600 hover:text-primary p-2">
                   <User className="h-6 w-6" />
                 </Link>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
