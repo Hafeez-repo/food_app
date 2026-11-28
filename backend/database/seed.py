@@ -25,7 +25,7 @@ DEFAULT_RESTAURANTS = [
         "rating": 4.9,
         "delivery_time": "25-35 min",
         "price_for_two": "₹500 for two",
-        "image": "https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80",
     },
     {
         "id": 2,
@@ -34,7 +34,7 @@ DEFAULT_RESTAURANTS = [
         "rating": 4.8,
         "delivery_time": "30-40 min",
         "price_for_two": "₹450 for two",
-        "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80",
     },
     {
         "id": 3,
@@ -43,7 +43,7 @@ DEFAULT_RESTAURANTS = [
         "rating": 4.7,
         "delivery_time": "20-30 min",
         "price_for_two": "₹400 for two",
-        "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=700&q=80",
     },
     {
         "id": 4,
@@ -52,7 +52,7 @@ DEFAULT_RESTAURANTS = [
         "rating": 4.8,
         "delivery_time": "15-25 min",
         "price_for_two": "₹350 for two",
-        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80",
     },
     {
         "id": 5,
@@ -61,7 +61,7 @@ DEFAULT_RESTAURANTS = [
         "rating": 4.6,
         "delivery_time": "25-35 min",
         "price_for_two": "₹400 for two",
-        "image": "https://images.unsplash.com/photo-1525755662778-989d0524087e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80",
     },
     {
         "id": 6,
@@ -70,7 +70,7 @@ DEFAULT_RESTAURANTS = [
         "rating": 4.9,
         "delivery_time": "15-20 min",
         "price_for_two": "₹250 for two",
-        "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80",
     },
     {
         "id": 7,
@@ -79,7 +79,7 @@ DEFAULT_RESTAURANTS = [
         "rating": 4.8,
         "delivery_time": "20-30 min",
         "price_for_two": "₹300 for two",
-        "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=700&q=80",
     },
     {
         "id": 8,
@@ -88,7 +88,7 @@ DEFAULT_RESTAURANTS = [
         "rating": 4.9,
         "delivery_time": "30-40 min",
         "price_for_two": "₹700 for two",
-        "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1579027989536-b7b1f875659b?auto=format&fit=crop&w=700&q=80",
     },
     {
         "id": 9,
@@ -97,7 +97,7 @@ DEFAULT_RESTAURANTS = [
         "rating": 4.7,
         "delivery_time": "15-20 min",
         "price_for_two": "₹200 for two",
-        "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=80",
     },
 ]
 
