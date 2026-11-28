@@ -7,14 +7,14 @@ from models.models import Category, Food, Restaurant, Review
 logger = logging.getLogger("database.seed")
 
 DEFAULT_CATEGORIES = [
-    {"id": 1, "name": "Pizza", "slug": "pizza", "image": "🍕"},
-    {"id": 2, "name": "Burger", "slug": "burger", "image": "🍔"},
-    {"id": 3, "name": "Biryani & Indian", "slug": "indian", "image": "🍛"},
-    {"id": 4, "name": "Chinese & Asian", "slug": "chinese", "image": "🥡"},
-    {"id": 5, "name": "Rolls & Wraps", "slug": "rolls", "image": "🌯"},
-    {"id": 6, "name": "South Indian", "slug": "south-indian", "image": "🥞"},
-    {"id": 7, "name": "Desserts & Sweets", "slug": "desserts", "image": "🍰"},
-    {"id": 8, "name": "Drinks & Shakes", "slug": "drinks", "image": "🥤"},
+    {"id": 1, "name": "Pizza", "slug": "pizza", "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=350&q=80"},
+    {"id": 2, "name": "Burger", "slug": "burger", "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=350&q=80"},
+    {"id": 3, "name": "Biryani & Indian", "slug": "indian", "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=350&q=80"},
+    {"id": 4, "name": "Chinese & Asian", "slug": "chinese", "image": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=350&q=80"},
+    {"id": 5, "name": "Rolls & Wraps", "slug": "rolls", "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=350&q=80"},
+    {"id": 6, "name": "South Indian", "slug": "south-indian", "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=350&q=80"},
+    {"id": 7, "name": "Desserts & Sweets", "slug": "desserts", "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=350&q=80"},
+    {"id": 8, "name": "Drinks & Shakes", "slug": "drinks", "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=350&q=80"},
 ]
 
 DEFAULT_RESTAURANTS = [
