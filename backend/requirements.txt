@@ -1,6 +1,5 @@
 fastapi
 uvicorn
-motor
 pydantic
 pydantic-settings
 python-dotenv
@@ -8,4 +7,4 @@ pyjwt
 passlib[bcrypt]
 python-multipart
 sqlalchemy
-psycopg2-binary
+psycopg[binary]

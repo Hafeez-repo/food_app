@@ -14,13 +14,22 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("database")
 
+# Running on Vercel (serverless) — SQLite is read-only, so we MUST use Postgres
+IS_VERCEL = os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") is not None
+
 
 def normalize_db_url(url: str) -> str:
-    """Safely format and URL-encode database credentials."""
+    """
+    Safely format database URL:
+    - Convert postgres:// -> postgresql://
+    - URL-encode the password portion
+    - Switch driver to psycopg (psycopg3) for Python 3.12 compatibility on Vercel
+    """
     if not url:
         return url
     if url.startswith("postgres://"):
         url = url.replace("postgres://", "postgresql://", 1)
+    # Encode password
     if "://" in url and "@" in url:
         prefix, rest = url.split("://", 1)
         last_at = rest.rfind("@")
@@ -29,7 +38,10 @@ def normalize_db_url(url: str) -> str:
         if ":" in userinfo:
             username, password = userinfo.split(":", 1)
             clean_pass = quote_plus(unquote(password))
-            return f"{prefix}://{username}:{clean_pass}@{host_and_rest}"
+            url = f"{prefix}://{username}:{clean_pass}@{host_and_rest}"
+    # Force psycopg3 driver for PostgreSQL (works on Python 3.12 / Vercel)
+    if url.startswith("postgresql://") and "+psycopg" not in url:
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
     return url
 
 
@@ -56,6 +68,8 @@ if not is_placeholder:
             DATABASE_URL,
             connect_args=connect_args,
             pool_pre_ping=True,
+            pool_size=1,          # keep connections low for serverless
+            max_overflow=0,
         )
         with test_engine.connect() as conn:
             conn.execute(text("SELECT 1"))
@@ -66,11 +80,16 @@ if not is_placeholder:
         logger.info(f"Connected to remote database ({DB_TYPE}).")
     except Exception as e:
         logger.warning(f"Could not connect to configured DATABASE_URL: {e}")
-        logger.info("Falling back to local SQLite database.")
-        engine = None
-        SessionLocal = None
+        # On Vercel, do NOT fall back to SQLite — it's read-only
+        if IS_VERCEL:
+            logger.error("Running on Vercel with no writable DB — aborting SQLite fallback.")
+            engine = None
+            SessionLocal = None
+        else:
+            logger.info("Falling back to local SQLite database.")
 
-if engine is None:
+# SQLite fallback — only for local development, never on Vercel
+if engine is None and not IS_VERCEL:
     try:
         sqlite_path = os.path.join(BACKEND_DIR, "food_app.db")
         SQLITE_URL = f"sqlite:///{sqlite_path}"
