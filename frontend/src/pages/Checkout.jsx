@@ -56,44 +56,127 @@ const Checkout = () => {
     setIsSubmitting(true);
     setError(null);
 
+    const fullAddress = formData.city
+      ? `${formData.address}, ${formData.city}${formData.postalCode ? ' - ' + formData.postalCode : ''}`
+      : formData.address;
+
+    const customerDetails = {
+      customer_name: formData.fullName.trim() || user?.name || 'Valued Customer',
+      customer_email: formData.email.trim() || user?.email || '',
+      customer_address: fullAddress.trim() || 'Not Provided',
+      customer_phone: formData.phone.trim() || 'Not Provided',
+      delivery_notes: formData.deliveryNotes.trim(),
+      payment_method: formData.paymentMethod,
+    };
+
+    // 1. Cash on Delivery Flow
+    if (formData.paymentMethod === 'cash') {
+      try {
+        const response = await ordersApi.create(customerDetails);
+        const realOrderId = response.order_number || (
+          response.order_id
+            ? `FE-${response.order_id.toString().padStart(6, '0')}`
+            : `FE-${Math.floor(100000 + Math.random() * 900000)}`
+        );
+        const orderSummary = {
+          orderId: realOrderId,
+          orderNumericId: response.order_id,
+          items: [...cartItems],
+          total: total,
+          customer: { ...formData },
+          date: new Date().toLocaleString(),
+          estimatedDelivery: '30-40 mins',
+        };
+        setOrderPlaced(orderSummary);
+        clearCart();
+      } catch (err) {
+        console.error('Order placement failed:', err);
+        setError(err.response?.data?.detail || err.message || 'Failed to place order. Please try again.');
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
+
+    // 2. Razorpay Flow (Card / UPI / GPay / NetBanking)
     try {
-      const fullAddress = formData.city
-        ? `${formData.address}, ${formData.city}${formData.postalCode ? ' - ' + formData.postalCode : ''}`
-        : formData.address;
+      if (typeof window.Razorpay === 'undefined') {
+        throw new Error('Razorpay SDK failed to load. Please check your internet connection.');
+      }
 
-      const orderPayload = {
-        customer_name: formData.fullName.trim() || user?.name || 'Valued Customer',
-        customer_email: formData.email.trim() || user?.email || '',
-        customer_address: fullAddress.trim() || 'Not Provided',
-        customer_phone: formData.phone.trim() || 'Not Provided',
-        delivery_notes: formData.deliveryNotes.trim(),
-        payment_method: formData.paymentMethod,
+      // Step A: Create Order on Razorpay via backend
+      const rzpOrder = await ordersApi.createRazorpayOrder(total);
+
+      // Step B: Configure Razorpay Checkout options
+      const options = {
+        key: rzpOrder.key_id,
+        amount: rzpOrder.amount,
+        currency: rzpOrder.currency || 'INR',
+        name: 'FoodieExpress',
+        description: `Order Checkout - ₹${total.toFixed(2)}`,
+        order_id: rzpOrder.razorpay_order_id,
+        prefill: {
+          name: customerDetails.customer_name,
+          email: customerDetails.customer_email,
+          contact: customerDetails.customer_phone,
+        },
+        theme: {
+          color: '#EA580C', // FoodieExpress Brand Orange
+        },
+        modal: {
+          ondismiss: function () {
+            setIsSubmitting(false);
+          },
+        },
+        handler: async function (response) {
+          try {
+            // Step C: Verify payment signature on backend and save order
+            const verifyPayload = {
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              ...customerDetails,
+            };
+
+            const confirmedOrder = await ordersApi.verifyRazorpayPayment(verifyPayload);
+
+            const realOrderId = confirmedOrder.order_number || (
+              confirmedOrder.order_id
+                ? `FE-${confirmedOrder.order_id.toString().padStart(6, '0')}`
+                : `FE-${Math.floor(100000 + Math.random() * 900000)}`
+            );
+
+            const orderSummary = {
+              orderId: realOrderId,
+              orderNumericId: confirmedOrder.order_id,
+              items: [...cartItems],
+              total: total,
+              customer: { ...formData },
+              date: new Date().toLocaleString(),
+              estimatedDelivery: '30-40 mins',
+              paymentId: response.razorpay_payment_id,
+            };
+
+            setOrderPlaced(orderSummary);
+            clearCart();
+          } catch (verifyErr) {
+            console.error('Payment verification failed:', verifyErr);
+            setError(verifyErr.response?.data?.detail || verifyErr.message || 'Payment verification failed. Please contact support.');
+          } finally {
+            setIsSubmitting(false);
+          }
+        },
       };
 
-      const response = await ordersApi.create(orderPayload);
-
-      const realOrderId = response.order_number || (
-        response.order_id
-          ? `FE-${response.order_id.toString().padStart(6, '0')}`
-          : `FE-${Math.floor(100000 + Math.random() * 900000)}`
-      );
-
-      const orderSummary = {
-        orderId: realOrderId,
-        orderNumericId: response.order_id,
-        items: [...cartItems],
-        total: total,
-        customer: { ...formData },
-        date: new Date().toLocaleString(),
-        estimatedDelivery: '30-40 mins',
-      };
-
-      setOrderPlaced(orderSummary);
-      clearCart();
+      const razorpayInstance = new window.Razorpay(options);
+      razorpayInstance.on('payment.failed', function (response) {
+        setIsSubmitting(false);
+        setError(`Payment Failed: ${response.error.description || 'Transaction declined'}`);
+      });
+      razorpayInstance.open();
     } catch (err) {
-      console.error('Order placement failed:', err);
-      setError(err.response?.data?.detail || err.message || 'Failed to place order. Please try again.');
-    } finally {
+      console.error('Razorpay initialization failed:', err);
+      setError(err.response?.data?.detail || err.message || 'Payment initialization failed. Please try again.');
       setIsSubmitting(false);
     }
   };
@@ -427,51 +510,21 @@ const Checkout = () => {
                   </label>
                 </div>
 
-                {/* Card Inputs if Card is selected */}
-                {formData.paymentMethod === 'card' && (
-                  <div className="space-y-4 pt-2 animate-fade-in">
-                    <div>
-                      <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
-                        Card Number
-                      </label>
-                      <input
-                        type="text"
-                        name="cardNumber"
-                        value={formData.cardNumber}
-                        onChange={handleInputChange}
-                        placeholder="4532 •••• •••• 8892"
-                        className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white transition-all font-mono"
-                      />
+                {/* Online Payment (Razorpay) info badge for Card & UPI */}
+                {(formData.paymentMethod === 'card' || formData.paymentMethod === 'upi') && (
+                  <div className="p-4 bg-orange-50 border border-orange-200/60 rounded-2xl animate-fade-in text-xs text-gray-700 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-gray-900 flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Razorpay Live Gateway
+                      </span>
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-primary bg-white px-2 py-0.5 rounded-full border border-orange-200">
+                        Official Test Mode
+                      </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
-                          Expiry (MM/YY)
-                        </label>
-                        <input
-                          type="text"
-                          name="cardExp"
-                          value={formData.cardExp}
-                          onChange={handleInputChange}
-                          placeholder="12/28"
-                          className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white transition-all font-mono"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2">
-                          CVC / CVV
-                        </label>
-                        <input
-                          type="password"
-                          maxLength={4}
-                          name="cardCvc"
-                          value={formData.cardCvc}
-                          onChange={handleInputChange}
-                          placeholder="•••"
-                          className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white transition-all font-mono"
-                        />
-                      </div>
-                    </div>
+                    <p className="text-gray-600 leading-relaxed text-[11px]">
+                      Supports <strong>Google Pay (GPay)</strong>, <strong>PhonePe</strong>, <strong>Paytm UPI</strong>, <strong>Debit/Credit Cards</strong> & <strong>NetBanking</strong> via official Razorpay modal upon clicking Place Order.
+                    </p>
                   </div>
                 )}
 

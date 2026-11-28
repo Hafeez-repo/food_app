@@ -136,6 +136,14 @@ export const ordersApi = {
     const response = await api.post('/api/orders', orderData);
     return response.data;
   },
+  createRazorpayOrder: async (amount) => {
+    const response = await api.post('/api/orders/razorpay-order', { amount });
+    return response.data;
+  },
+  verifyRazorpayPayment: async (paymentData) => {
+    const response = await api.post('/api/orders/verify-payment', paymentData);
+    return response.data;
+  },
   getAll: async () => {
     const response = await api.get('/api/orders');
     return response.data;

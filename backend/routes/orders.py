@@ -2,6 +2,12 @@
 Orders routes — placing and retrieving orders.
 All endpoints require a valid JWT (logged-in user).
 """
+import base64
+import hashlib
+import hmac
+import json
+import os
+import urllib.request
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -17,6 +23,9 @@ router = APIRouter(prefix="/api/orders", tags=["orders"])
 _DELIVERY_FEE = 49.0
 _TAX_RATE = 0.05
 
+RAZORPAY_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "rzp_test_U5dSN2c6GQ5uvf")
+RAZORPAY_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "IU7qkOZVFohKaVhGpviWZDzM")
+
 
 # ---------------------------------------------------------------------------
 # Schemas
@@ -29,6 +38,22 @@ class OrderCreate(BaseModel):
     customer_phone: str
     delivery_notes: str = ""
     payment_method: str = "card"  # 'card' | 'cash' | 'upi'
+
+
+class RazorpayOrderCreate(BaseModel):
+    amount: float  # In INR (e.g. 520.50)
+
+
+class RazorpayPaymentVerify(BaseModel):
+    razorpay_order_id: str
+    razorpay_payment_id: str
+    razorpay_signature: str
+    customer_name: str
+    customer_email: str
+    customer_address: str
+    customer_phone: str
+    delivery_notes: str = ""
+    payment_method: str = "card"
 
 
 # ---------------------------------------------------------------------------
@@ -162,6 +187,156 @@ def create_order(
         "total_amount": new_order.total_amount,
         "estimated_delivery": "30-40 mins",
     }
+
+
+@router.post("/razorpay-order")
+def create_razorpay_order(
+    body: RazorpayOrderCreate,
+    current_user: User = Depends(get_current_user),
+):
+    """
+    Generate an official Razorpay Order ID for online checkout (GPay / Cards / NetBanking / UPI).
+    """
+    amount_in_paise = int(round(body.amount * 100))
+    if amount_in_paise <= 0:
+        raise HTTPException(status_code=400, detail="Invalid order amount")
+
+    url = "https://api.razorpay.com/v1/orders"
+    payload = json.dumps({
+        "amount": amount_in_paise,
+        "currency": "INR",
+        "receipt": f"rcpt_usr_{current_user.id}_{int(round(body.amount))}",
+        "notes": {
+            "user_id": str(current_user.id),
+            "email": current_user.email,
+        }
+    }).encode("utf-8")
+
+    auth_str = f"{RAZORPAY_KEY_ID}:{RAZORPAY_KEY_SECRET}"
+    b64_auth = base64.b64encode(auth_str.encode("ascii")).decode("ascii")
+
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Basic {b64_auth}",
+        },
+        method="POST"
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=10) as response:
+            res_data = json.loads(response.read().decode("utf-8"))
+            return {
+                "razorpay_order_id": res_data.get("id"),
+                "amount": res_data.get("amount"),
+                "currency": res_data.get("currency", "INR"),
+                "key_id": RAZORPAY_KEY_ID,
+            }
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Failed to create Razorpay order: {str(e)}")
+
+
+@router.post("/verify-payment", status_code=201)
+def verify_payment_and_place_order(
+    body: RazorpayPaymentVerify,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """
+    Verify HMAC SHA256 signature from Razorpay and immediately convert the cart to a confirmed order.
+    """
+    if db is None:
+        raise HTTPException(status_code=503, detail="Database unavailable")
+
+    # 1. Verify Razorpay cryptographic signature
+    generated_signature = hmac.new(
+        RAZORPAY_KEY_SECRET.encode("utf-8"),
+        f"{body.razorpay_order_id}|{body.razorpay_payment_id}".encode("utf-8"),
+        hashlib.sha256
+    ).hexdigest()
+
+    if not hmac.compare_digest(generated_signature, body.razorpay_signature):
+        raise HTTPException(status_code=400, detail="Invalid payment signature. Payment verification failed.")
+
+    # 2. Fetch cart items
+    cart_items: List[CartItem] = (
+        db.query(CartItem)
+        .filter(CartItem.user_id == current_user.id)
+        .all()
+    )
+    if not cart_items:
+        raise HTTPException(
+            status_code=400,
+            detail="Your cart is empty. Cannot finalize order.",
+        )
+
+    # 3. Calculate totals
+    subtotal = sum(ci.food.price * ci.quantity for ci in cart_items if ci.food)
+    tax = round(subtotal * _TAX_RATE, 2)
+    total = round(subtotal + _DELIVERY_FEE + tax, 2)
+
+    # 4. Create confirmed order
+    new_order = Order(
+        order_number="FE-PENDING",
+        user_id=current_user.id,
+        customer_name=body.customer_name.strip(),
+        customer_email=body.customer_email.strip().lower(),
+        customer_address=body.customer_address.strip(),
+        customer_phone=body.customer_phone.strip(),
+        delivery_notes=body.delivery_notes.strip(),
+        payment_method=body.payment_method,
+        payment_status="Paid (Razorpay)",
+        subtotal=round(subtotal, 2),
+        delivery_fee=_DELIVERY_FEE,
+        tax_amount=tax,
+        total_amount=total,
+        status="Confirmed",
+    )
+    db.add(new_order)
+    db.flush()
+
+    new_order.order_number = f"FE-{new_order.id:06d}"
+
+    # 5. Populate items
+    for ci in cart_items:
+        food: Food = ci.food
+        if not food:
+            continue
+        restaurant_name = (
+            food.restaurant_rel.name if food.restaurant_rel else "Foodie Partner"
+        )
+        oi = OrderItem(
+            order_id=new_order.id,
+            food_id=food.id,
+            food_name=food.name,
+            restaurant_name=restaurant_name,
+            unit_price=food.price,
+            quantity=ci.quantity,
+            line_total=round(food.price * ci.quantity, 2),
+            image=food.image,
+        )
+        db.add(oi)
+
+    # 6. Clear cart
+    db.query(CartItem).filter(CartItem.user_id == current_user.id).delete(
+        synchronize_session=False
+    )
+
+    db.commit()
+    db.refresh(new_order)
+
+    return {
+        "message": "Payment verified and order placed successfully!",
+        "order_id": new_order.id,
+        "order_number": new_order.order_number,
+        "status": new_order.status,
+        "payment_id": body.razorpay_payment_id,
+        "total_amount": new_order.total_amount,
+        "estimated_delivery": "30-40 mins",
+    }
+
 
 
 @router.get("")
