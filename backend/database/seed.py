@@ -418,7 +418,7 @@ DEFAULT_FOODS = [
         "category": "Biryani & Indian",
         "category_slug": "indian",
         "restaurant_id": 1,
-        "image": "https://images.unsplash.com/photo-1545247181-516773cae7be?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/vvstvq1487342592.jpg",
     },
     {
         "id": "ind-6",
@@ -478,7 +478,7 @@ DEFAULT_FOODS = [
         "category": "Biryani & Indian",
         "category_slug": "indian",
         "restaurant_id": 1,
-        "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/xxpqsy1511452222.jpg",
     },
     {
         "id": "ind-10",
@@ -493,7 +493,7 @@ DEFAULT_FOODS = [
         "category": "Biryani & Indian",
         "category_slug": "indian",
         "restaurant_id": 2,
-        "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/xrttsx1487339558.jpg",
     },
     # Chinese & Asian (Restaurants 5 & 8)
     {
@@ -584,7 +584,7 @@ DEFAULT_FOODS = [
         "category": "Chinese & Asian",
         "category_slug": "chinese",
         "restaurant_id": 5,
-        "image": "https://images.unsplash.com/photo-1548865177-3e117172fa5f?auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1515022376298-7333f33e704b?auto=format&fit=crop&w=600&q=80",
     },
     {
         "id": "chn-7",
@@ -630,7 +630,7 @@ DEFAULT_FOODS = [
         "category": "Rolls & Wraps",
         "category_slug": "rolls",
         "restaurant_id": 1,
-        "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/i8l2fu1763742525.jpg",
     },
     {
         "id": "rol-2",
@@ -645,7 +645,7 @@ DEFAULT_FOODS = [
         "category": "Rolls & Wraps",
         "category_slug": "rolls",
         "restaurant_id": 1,
-        "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/kcv6hj1598733479.jpg",
     },
     {
         "id": "rol-3",
@@ -690,7 +690,7 @@ DEFAULT_FOODS = [
         "category": "Rolls & Wraps",
         "category_slug": "rolls",
         "restaurant_id": 9,
-        "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/prrirc1763781360.jpg",
     },
     {
         "id": "rol-6",
@@ -705,7 +705,7 @@ DEFAULT_FOODS = [
         "category": "Rolls & Wraps",
         "category_slug": "rolls",
         "restaurant_id": 2,
-        "image": "https://images.unsplash.com/photo-1545247181-516773cae7be?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/swo87v1763595282.jpg",
     },
     # South Indian (Restaurant 7: Dosa Corner & South Express)
     {
@@ -751,7 +751,7 @@ DEFAULT_FOODS = [
         "category": "South Indian",
         "category_slug": "south-indian",
         "restaurant_id": 7,
-        "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1787024231387-edccb8c44700?auto=format&fit=crop&w=600&q=80",
     },
     {
         "id": "sth-4",
@@ -766,7 +766,7 @@ DEFAULT_FOODS = [
         "category": "South Indian",
         "category_slug": "south-indian",
         "restaurant_id": 7,
-        "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1741376509166-cbd74b608f5a?auto=format&fit=crop&w=600&q=80",
     },
     {
         "id": "sth-5",
@@ -781,7 +781,7 @@ DEFAULT_FOODS = [
         "category": "South Indian",
         "category_slug": "south-indian",
         "restaurant_id": 7,
-        "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1741376509187-0b683c764294?auto=format&fit=crop&w=600&q=80",
     },
     {
         "id": "sth-6",
@@ -796,7 +796,7 @@ DEFAULT_FOODS = [
         "category": "South Indian",
         "category_slug": "south-indian",
         "restaurant_id": 7,
-        "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/sstssx1487349585.jpg",
     },
     # Desserts & Sweets (Restaurant 6: Mithai & Sweet Treat Cafe)
     {
@@ -842,7 +842,7 @@ DEFAULT_FOODS = [
         "category": "Desserts & Sweets",
         "category_slug": "desserts",
         "restaurant_id": 6,
-        "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=600&q=80",
     },
     {
         "id": "des-4",
@@ -857,7 +857,7 @@ DEFAULT_FOODS = [
         "category": "Desserts & Sweets",
         "category_slug": "desserts",
         "restaurant_id": 6,
-        "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/y2irzl1585563479.jpg",
     },
     {
         "id": "des-5",
@@ -1023,7 +1023,7 @@ DEFAULT_FOODS = [
         "category": "Drinks & Shakes",
         "category_slug": "drinks",
         "restaurant_id": 6,
-        "image": "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=600&q=80",
+        "image": "https://www.themealdb.com/images/media/meals/pjbaq11784731571.jpg",
     },
     {
         "id": "drk-8",
@@ -1038,7 +1038,7 @@ DEFAULT_FOODS = [
         "category": "Drinks & Shakes",
         "category_slug": "drinks",
         "restaurant_id": 4,
-        "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80",
+        "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80",
     },
 ]
 
