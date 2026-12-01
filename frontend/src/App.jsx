@@ -11,8 +11,6 @@ import Register from './pages/Register';
 import OrderHistory from './pages/OrderHistory';
 import TrackOrder from './pages/TrackOrder';
 import ClosingOffersPage from './pages/ClosingOffersPage';
-import BudgetFoodsPage from './pages/BudgetFoodsPage';
-import MidnightCravingsPage from './pages/MidnightCravingsPage';
 import AIChefWidget from './components/AIChefWidget';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -45,8 +43,6 @@ function AppRoutes() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/offers" element={<ClosingOffersPage />} />
-          <Route path="/budget" element={<BudgetFoodsPage />} />
-          <Route path="/midnight" element={<MidnightCravingsPage />} />
           <Route path="/category/:categoryName" element={<Category />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />

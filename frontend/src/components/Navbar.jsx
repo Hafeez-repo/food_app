@@ -314,35 +314,19 @@ const Navbar = () => {
           </div>
 
           {/* Navigation Items */}
-          <div className="flex items-center space-x-2 sm:space-x-4">
+          <div className="flex items-center space-x-4 sm:space-x-5">
             <Link
               to="/offers"
-              className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-extrabold transition-colors px-2.5 sm:px-3 py-1.5 rounded-full whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-extrabold transition-colors px-3 py-1.5 rounded-full"
               title="Closing-hour surplus food deals to reduce waste"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Offers</span>
-            </Link>
-
-            <Link
-              to="/budget"
-              className="hidden md:inline-flex items-center gap-1 bg-orange-50 hover:bg-orange-100 text-primary border border-orange-200 text-xs font-extrabold transition-colors px-3 py-1.5 rounded-full whitespace-nowrap"
-              title="Under ₹99, ₹149, ₹199 Budget Foods"
-            >
-              <span>Under ₹99</span>
-            </Link>
-
-            <Link
-              to="/midnight"
-              className="hidden lg:inline-flex items-center gap-1 bg-slate-900 hover:bg-indigo-950 text-amber-300 text-xs font-extrabold transition-colors px-3 py-1.5 rounded-full whitespace-nowrap"
-              title="Midnight Cravings Late-Night Collection"
-            >
-              <span>🌙 Midnight</span>
+              <span>Food Offers</span>
             </Link>
 
             <Link
               to="/category/all"
-              className="hidden xl:inline-flex text-gray-600 hover:text-primary text-sm font-semibold transition-colors px-2 py-1 whitespace-nowrap"
+              className="hidden lg:inline-flex text-gray-600 hover:text-primary text-sm font-semibold transition-colors px-2 py-1"
             >
               Explore Menu
             </Link>
