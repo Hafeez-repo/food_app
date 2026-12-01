@@ -15,6 +15,8 @@ DEFAULT_CATEGORIES = [
     {"id": 6, "name": "South Indian", "slug": "south-indian", "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=350&q=80"},
     {"id": 7, "name": "Desserts & Sweets", "slug": "desserts", "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=350&q=80"},
     {"id": 8, "name": "Drinks & Shakes", "slug": "drinks", "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=350&q=80"},
+    {"id": 9, "name": "Snacks & Chaat", "slug": "snacks", "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=350&q=80"},
+    {"id": 10, "name": "Arabian & Grill", "slug": "arabian", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=350&q=80"},
 ]
 
 DEFAULT_RESTAURANTS = [
@@ -98,6 +100,24 @@ DEFAULT_RESTAURANTS = [
         "delivery_time": "15-20 min",
         "price_for_two": "₹200 for two",
         "image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=80",
+    },
+    {
+        "id": 10,
+        "name": "Al-Baik Arabian & Mandi House",
+        "cuisine": "Arabian • Shawarma • Al-Faham • Mandi",
+        "rating": 4.9,
+        "delivery_time": "20-30 min",
+        "price_for_two": "₹450 for two",
+        "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80",
+    },
+    {
+        "id": 11,
+        "name": "Bombay Chaat & Midnight Bites",
+        "cuisine": "Snacks • Loaded Fries • Late Night",
+        "rating": 4.8,
+        "delivery_time": "15-25 min",
+        "price_for_two": "₹250 for two",
+        "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80",
     },
 ]
 
@@ -1040,7 +1060,297 @@ DEFAULT_FOODS = [
         "restaurant_id": 4,
         "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80",
     },
+    # Snacks & Chaat (Restaurant 9 & 11)
+    {
+        "id": "snk-1",
+        "name": "Peri Peri Loaded Masala Fries",
+        "description": "Crispy golden French fries tossed in fiery peri-peri seasoning with warm nacho cheese drizzle.",
+        "price": 89.0,
+        "rating": 4.8,
+        "reviews": 410,
+        "prep_time": "10-15 min",
+        "badge": "Under ₹99 • Midnight Hit",
+        "is_veg": True,
+        "category": "Snacks & Chaat",
+        "category_slug": "snacks",
+        "restaurant_id": 11,
+        "image": "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "snk-2",
+        "name": "Punjabi Aloo Samosa Duo (2 pcs)",
+        "description": "Flaky golden pastry triangles stuffed with spiced mashed potatoes & peas, served with mint and tamarind dips.",
+        "price": 69.0,
+        "rating": 4.9,
+        "reviews": 530,
+        "prep_time": "10 min",
+        "badge": "Under ₹99 • Best Value",
+        "is_veg": True,
+        "category": "Snacks & Chaat",
+        "category_slug": "snacks",
+        "restaurant_id": 9,
+        "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "snk-3",
+        "name": "Classic Masala Maggi & Cheese Bowl",
+        "description": "Steaming hot street-style masala noodles cooked with garden peas, sweet corn, butter, and melted cheddar.",
+        "price": 99.0,
+        "rating": 4.9,
+        "reviews": 620,
+        "prep_time": "10-12 min",
+        "badge": "Midnight Favorite",
+        "is_veg": True,
+        "category": "Snacks & Chaat",
+        "category_slug": "snacks",
+        "restaurant_id": 11,
+        "image": "https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "snk-4",
+        "name": "Mumbai Pav Bhaji Street Box",
+        "description": "Rich butter-simmered mixed vegetable mash topped with coriander & onions, served with 2 toasted Amul butter pavs.",
+        "price": 149.0,
+        "rating": 4.9,
+        "reviews": 380,
+        "prep_time": "15 min",
+        "badge": "Under ₹149 • Popular",
+        "is_veg": True,
+        "category": "Snacks & Chaat",
+        "category_slug": "snacks",
+        "restaurant_id": 11,
+        "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "snk-5",
+        "name": "Crispy Chicken Popcorn Bites",
+        "description": "Crunchy bite-sized spiced chicken fillets fried golden and paired with smoky chipotle garlic mayo.",
+        "price": 139.0,
+        "rating": 4.8,
+        "reviews": 340,
+        "prep_time": "12-15 min",
+        "badge": "Under ₹149 • Midnight",
+        "is_veg": False,
+        "category": "Snacks & Chaat",
+        "category_slug": "snacks",
+        "restaurant_id": 4,
+        "image": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "snk-6",
+        "name": "Cheesy Garlic Breadsticks (4 pcs)",
+        "description": "Warm oven-baked garlic butter breadsticks loaded with stretchy mozzarella & oregano seasoning.",
+        "price": 129.0,
+        "rating": 4.8,
+        "reviews": 295,
+        "prep_time": "12-15 min",
+        "badge": "Under ₹149 • Cheesy",
+        "is_veg": True,
+        "category": "Snacks & Chaat",
+        "category_slug": "snacks",
+        "restaurant_id": 3,
+        "image": "https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "snk-7",
+        "name": "Bombay Vada Pav Duo (2 pcs)",
+        "description": "Spiced potato fritters tucked in soft pav buns with dry garlic peanut chutney and fried green chillies.",
+        "price": 79.0,
+        "rating": 4.8,
+        "reviews": 470,
+        "prep_time": "10 min",
+        "badge": "Under ₹99 • Street Hit",
+        "is_veg": True,
+        "category": "Snacks & Chaat",
+        "category_slug": "snacks",
+        "restaurant_id": 9,
+        "image": "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "snk-8",
+        "name": "Fiery Chicken Wings (4 pcs)",
+        "description": "Juicy glazed hot chicken wings tossed in smoky garlic pepper sauce for late-night snacking.",
+        "price": 189.0,
+        "rating": 4.9,
+        "reviews": 355,
+        "prep_time": "15-20 min",
+        "badge": "Under ₹199 • Midnight",
+        "is_veg": False,
+        "category": "Snacks & Chaat",
+        "category_slug": "snacks",
+        "restaurant_id": 11,
+        "image": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80",
+    },
+    # Arabian & Grill (Restaurant 10)
+    {
+        "id": "arb-1",
+        "name": "Classic Lebanese Chicken Shawarma",
+        "description": "Slow-roasted rotisserie chicken shaved thin, wrapped in warm kuboos with creamy garlic toum & pickled turnips.",
+        "price": 149.0,
+        "rating": 4.9,
+        "reviews": 680,
+        "prep_time": "12-15 min",
+        "badge": "Under ₹149 • Bestseller",
+        "is_veg": False,
+        "category": "Arabian & Grill",
+        "category_slug": "arabian",
+        "restaurant_id": 10,
+        "image": "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "arb-2",
+        "name": "Arabian Al-Faham Charcoal Chicken",
+        "description": "Charcoal-grilled half chicken marinated in Arabic seven-spice blend, served with kuboos bread & garlic mayo.",
+        "price": 329.0,
+        "rating": 4.9,
+        "reviews": 430,
+        "prep_time": "20-25 min",
+        "badge": "Signature Grill",
+        "is_veg": False,
+        "category": "Arabian & Grill",
+        "category_slug": "arabian",
+        "restaurant_id": 10,
+        "image": "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "arb-3",
+        "name": "Royal Arabian Chicken Mandi",
+        "description": "Smoky Yemeni-style saffron long-grain basmati rice topped with tender spiced Mandi chicken & tomato salsa.",
+        "price": 299.0,
+        "rating": 4.9,
+        "reviews": 510,
+        "prep_time": "20-30 min",
+        "badge": "Crowd Favorite",
+        "is_veg": False,
+        "category": "Arabian & Grill",
+        "category_slug": "arabian",
+        "restaurant_id": 10,
+        "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "arb-4",
+        "name": "Hummus, Falafel & Pita Mezze Box",
+        "description": "Velvety chickpea tahini hummus with olive oil drizzle, 4 crispy herb falafels, salad & warm pita wedges.",
+        "price": 189.0,
+        "rating": 4.8,
+        "reviews": 245,
+        "prep_time": "15 min",
+        "badge": "Under ₹199 • Veg Mezze",
+        "is_veg": True,
+        "category": "Arabian & Grill",
+        "category_slug": "arabian",
+        "restaurant_id": 10,
+        "image": "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "arb-5",
+        "name": "Crispy Falafel Kuboos Pocket",
+        "description": "Fresh chickpea falafel balls tucked into soft Arabian pita with tahini sauce, lettuce, and pickles.",
+        "price": 129.0,
+        "rating": 4.7,
+        "reviews": 210,
+        "prep_time": "10-15 min",
+        "badge": "Under ₹149 • Veg Shawarma",
+        "is_veg": True,
+        "category": "Arabian & Grill",
+        "category_slug": "arabian",
+        "restaurant_id": 10,
+        "image": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "arb-6",
+        "name": "Peri Peri Rumali Chicken Shawarma",
+        "description": "Extra-large rumali roti stuffed with fiery peri-peri grilled chicken shawarma, fries & garlic toum.",
+        "price": 179.0,
+        "rating": 4.9,
+        "reviews": 390,
+        "prep_time": "12-18 min",
+        "badge": "Under ₹199 • Midnight Hit",
+        "is_veg": False,
+        "category": "Arabian & Grill",
+        "category_slug": "arabian",
+        "restaurant_id": 10,
+        "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "arb-7",
+        "name": "Smoky Shish Tawook Kebab Platter",
+        "description": "Yogurt & paprika marinated grilled chicken skewers served with saffron rice, grilled tomatoes & garlic dip.",
+        "price": 279.0,
+        "rating": 4.8,
+        "reviews": 195,
+        "prep_time": "20-25 min",
+        "badge": "Chef Special",
+        "is_veg": False,
+        "category": "Arabian & Grill",
+        "category_slug": "arabian",
+        "restaurant_id": 10,
+        "image": "https://www.themealdb.com/images/media/meals/kcv6hj1598733479.jpg",
+    },
+    {
+        "id": "arb-8",
+        "name": "Warm Cheese Kunafa Dessert",
+        "description": "Crisp golden kataifi pastry filled with gooey Akkawi cheese, soaked in rosewater syrup & crushed pistachios.",
+        "price": 199.0,
+        "rating": 4.9,
+        "reviews": 310,
+        "prep_time": "15 min",
+        "badge": "Under ₹199 • Arabic Sweet",
+        "is_veg": True,
+        "category": "Arabian & Grill",
+        "category_slug": "arabian",
+        "restaurant_id": 10,
+        "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80",
+    },
+    # Extra Budget & Midnight items across popular categories
+    {
+        "id": "brg-9",
+        "name": "Crispy Aloo Tikki Value Burger",
+        "description": "Crunchy herb-spiced potato patty with tangy tomato mayo and crisp onions in a toasted sesame bun.",
+        "price": 89.0,
+        "rating": 4.7,
+        "reviews": 410,
+        "prep_time": "10-12 min",
+        "badge": "Under ₹99 • Value Hit",
+        "is_veg": True,
+        "category": "Burger",
+        "category_slug": "burger",
+        "restaurant_id": 4,
+        "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "des-9",
+        "name": "Warm Belgian Fudge Brownie",
+        "description": "Gooey dark chocolate walnut brownie served warm with rich chocolate sauce drizzle.",
+        "price": 99.0,
+        "rating": 4.9,
+        "reviews": 370,
+        "prep_time": "10 min",
+        "badge": "Under ₹99 • Midnight Sweet",
+        "is_veg": True,
+        "category": "Desserts & Sweets",
+        "category_slug": "desserts",
+        "restaurant_id": 6,
+        "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "drk-9",
+        "name": "Adrak Masala Cutting Chai (2 Cups)",
+        "description": "Freshly brewed ginger & cardamom Indian masala milk tea delivered piping hot in a spill-proof flask.",
+        "price": 79.0,
+        "rating": 4.9,
+        "reviews": 540,
+        "prep_time": "10 min",
+        "badge": "Under ₹99 • Hot Brew",
+        "is_veg": True,
+        "category": "Drinks & Shakes",
+        "category_slug": "drinks",
+        "restaurant_id": 9,
+        "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80",
+    },
 ]
+
+DEFAULT_FOODS_BY_ID = {item["id"]: item for item in DEFAULT_FOODS}
 
 # Closing-Hour Food Waste Reduction Offers across multiple partner hotels/restaurants.
 # Each entry maps to a real Food row (id="offer-*") stored at the discounted offer price
@@ -1293,16 +1603,46 @@ def _resolve_offer_food_kwargs(db: Session, offer: dict) -> dict:
     }
 
 
+def _resolve_food_kwargs(db: Session, food: dict) -> dict:
+    """Build Food model kwargs resolving restaurant_id safely."""
+    rest_id = food.get("restaurant_id")
+    if rest_id is not None:
+        rest = db.query(Restaurant).filter(Restaurant.id == rest_id).first()
+        if rest is None:
+            rest_id = None
+    return {
+        "id": food["id"],
+        "name": food["name"],
+        "description": food.get("description", ""),
+        "price": food["price"],
+        "rating": food.get("rating", 4.5),
+        "reviews": food.get("reviews", 50),
+        "prep_time": food.get("prep_time", "15-20 min"),
+        "badge": food.get("badge"),
+        "is_veg": food.get("is_veg", True),
+        "category": food["category"],
+        "category_slug": food["category_slug"],
+        "restaurant_id": rest_id,
+        "image": food.get("image"),
+    }
+
+
 def _seed_catalog(db: Session) -> None:
     """Seed categories, restaurants, foods, and closing-hour offer foods if missing."""
-    if db.query(Category).count() == 0:
-        for cat in DEFAULT_CATEGORIES:
+    existing_cat_slugs = {row[0] for row in db.query(Category.slug).all()}
+    added_cats = 0
+    for cat in DEFAULT_CATEGORIES:
+        if cat["slug"] not in existing_cat_slugs:
             db.add(Category(name=cat["name"], slug=cat["slug"], image=cat["image"]))
+            added_cats += 1
+    if added_cats:
         db.commit()
-        logger.info("Default categories seeded.")
+        logger.info("Default categories seeded (%d items).", added_cats)
 
-    if db.query(Restaurant).count() == 0:
-        for rest in DEFAULT_RESTAURANTS:
+    existing_rest_names = {row[0] for row in db.query(Restaurant.name).all()}
+    added_rests = 0
+    for rest in DEFAULT_RESTAURANTS:
+        if rest["name"] not in existing_rest_names:
             db.add(
                 Restaurant(
                     name=rest["name"],
@@ -1313,14 +1653,20 @@ def _seed_catalog(db: Session) -> None:
                     image=rest["image"],
                 )
             )
+            added_rests += 1
+    if added_rests:
         db.commit()
-        logger.info("Default restaurants seeded.")
+        logger.info("Default restaurants seeded (%d items).", added_rests)
 
-    if db.query(Food).count() == 0:
-        for food in DEFAULT_FOODS:
-            db.add(Food(**food))
+    existing_food_ids = {row[0] for row in db.query(Food.id).all()}
+    added_foods = 0
+    for food in DEFAULT_FOODS:
+        if food["id"] not in existing_food_ids:
+            db.add(Food(**_resolve_food_kwargs(db, food)))
+            added_foods += 1
+    if added_foods:
         db.commit()
-        logger.info("Default foods seeded (%d items).", len(DEFAULT_FOODS))
+        logger.info("Default foods seeded (%d items).", added_foods)
 
     # Ensure closing-hour surplus offer foods exist in foods table
     existing_offer_ids = {

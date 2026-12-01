@@ -203,22 +203,28 @@ def _local_smart_recommend(
             pool = veg_pool
 
     mood_keywords = {
-        "spicy": ["spicy", "fiery", "peri", "masala", "schezwan", "chili", "chilli", "biryani", "tandoori"],
-        "hot": ["spicy", "masala", "tandoori", "biryani", "noodles"],
-        "comfort": ["cheese", "butter", "makhani", "biryani", "pasta", "dal", "chocolate"],
-        "tired": ["biryani", "dal", "butter", "bowl", "comfort", "coffee"],
-        "sad": ["chocolate", "cake", "tiramisu", "brownie", "ice cream", "pizza", "burger"],
-        "happy": ["pizza", "platter", "feast", "biryani", "sundae", "shake"],
-        "party": ["pizza", "platter", "bucket", "wings", "burger", "feast"],
-        "sweet": ["cake", "tiramisu", "chocolate", "ice cream", "gelato", "churro", "mango", "rasmalai"],
-        "dessert": ["cake", "tiramisu", "gelato", "churro", "gulab", "brownie"],
-        "light": ["dosa", "idli", "salad", "momos", "mojito", "wrap", "soup"],
-        "healthy": ["veggie", "idli", "dosa", "salad", "falafel", "mint"],
-        "cheesy": ["pizza", "margherita", "cheese", "formaggi", "burger"],
+        "spicy": ["spicy", "fiery", "peri", "masala", "schezwan", "chili", "chilli", "biryani", "tandoori", "wings"],
+        "hot": ["spicy", "masala", "tandoori", "biryani", "noodles", "chai"],
+        "comfort": ["cheese", "butter", "makhani", "biryani", "pasta", "dal", "chocolate", "maggi", "brownie"],
+        "tired": ["biryani", "dal", "butter", "bowl", "comfort", "coffee", "chai", "maggi"],
+        "sad": ["chocolate", "cake", "tiramisu", "brownie", "ice cream", "pizza", "burger", "kunafa"],
+        "happy": ["pizza", "platter", "feast", "biryani", "sundae", "shake", "mandi"],
+        "party": ["pizza", "platter", "bucket", "wings", "burger", "feast", "al-faham", "mandi"],
+        "sweet": ["cake", "tiramisu", "chocolate", "ice cream", "gelato", "churro", "mango", "rasmalai", "kunafa", "brownie"],
+        "dessert": ["cake", "tiramisu", "gelato", "churro", "gulab", "brownie", "kunafa"],
+        "light": ["dosa", "idli", "salad", "momos", "mojito", "wrap", "falafel", "hummus"],
+        "healthy": ["veggie", "idli", "dosa", "salad", "falafel", "mint", "hummus"],
+        "cheesy": ["pizza", "margherita", "cheese", "formaggi", "burger", "garlic", "fries", "maggi"],
         "offer": ["offer-", "save food", "closing", "discount", "surplus"],
-        "cheap": ["offer-", "samosa", "idli", "dosa", "mojito"],
-        "rain": ["samosa", "chai", "coffee", "noodles", "momos", "bhature", "soup"],
-        "drink": ["shake", "coffee", "mojito", "cooler", "badam"],
+        "cheap": ["offer-", "samosa", "idli", "dosa", "mojito", "fries", "vada", "chai", "tikki"],
+        "budget": ["under ₹99", "under ₹149", "under ₹199", "samosa", "fries", "maggi", "shawarma", "chai", "tikki"],
+        "snack": ["snacks", "fries", "samosa", "maggi", "pav bhaji", "popcorn", "breadsticks", "vada pav", "wings", "chaat"],
+        "arabian": ["arabian", "shawarma", "al-faham", "mandi", "hummus", "falafel", "tawook", "kunafa", "kuboos"],
+        "midnight": ["midnight", "shawarma", "fries", "maggi", "burger", "wings", "brownie", "coffee", "biryani", "kunafa"],
+        "late": ["midnight", "shawarma", "fries", "maggi", "burger", "wings", "brownie", "coffee"],
+        "night": ["midnight", "shawarma", "fries", "maggi", "burger", "wings", "brownie", "coffee"],
+        "rain": ["samosa", "chai", "coffee", "noodles", "momos", "bhature", "maggi", "vada pav"],
+        "drink": ["shake", "coffee", "mojito", "cooler", "badam", "chai"],
     }
 
     tokens = set(re.findall(r"[a-z]+", q))
@@ -244,7 +250,7 @@ def _local_smart_recommend(
         scored.append((score, item))
 
     scored.sort(key=lambda x: (-x[0], x[1]["price"]))
-    picks = [x[1] for x in scored[:4]]
+    picks = [x[1] for x in scored[:6]]
 
     if budget is not None:
         affordable = [p for p in picks if p["price"] <= budget]
@@ -312,13 +318,13 @@ def _call_gemini(
 
     system_prompt = (
         "You are Chef Aria, the warm, friendly AI food concierge for FoodieExpress.\n"
-        "A customer tells you their mood, taste cravings, dietary preference, or budget.\n"
+        "A customer tells you their mood, taste cravings, dietary preference, snacks/Arabian/midnight cravings, or budget.\n"
         f"{budget_instruction}\n"
-        "Pick 2 to 4 BEST matching dishes strictly using exact IDs from the MENU CATALOG below.\n"
+        "Pick 4 to 6 BEST matching dishes strictly using exact IDs from the MENU CATALOG below (include a tasty mix across regular dishes, snacks, Arabian items, and closing-hour offers when relevant).\n"
         "Return ONLY valid JSON with this exact shape:\n"
         '{"reply": "friendly 2-3 sentence chef response tailored to their mood/taste/budget", '
         '"detected_budget": null or number, '
-        '"recommended_ids": ["id1", "id2", "id3"]}\n\n'
+        '"recommended_ids": ["id1", "id2", "id3", "id4", "id5"]}\n\n'
         "MENU CATALOG:\n" + "\n".join(catalog_lines)
     )
 
@@ -428,6 +434,6 @@ def ask_ai_chef(
     return {
         "reply": reply,
         "detected_budget": final_budget,
-        "recommendations": recommendations[:4],
+        "recommendations": recommendations[:6],
         "model_used": model_used or "gemini",
     }

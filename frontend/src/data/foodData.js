@@ -240,6 +240,21 @@ export const CATEGORY_DATA = {
         category: 'Burger',
         categorySlug: 'burger',
         image: 'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'brg-9',
+        name: 'Crispy Aloo Tikki Value Burger',
+        description: 'Crunchy herb-spiced potato patty with tangy tomato mayo and crisp onions in a toasted sesame bun.',
+        price: 89,
+        rating: 4.7,
+        reviews: 410,
+        prepTime: '10-12 min',
+        badge: 'Under ₹99 • Value Hit',
+        isVeg: true,
+        category: 'Burger',
+        categorySlug: 'burger',
+        restaurant: 'The Burger Club',
+        image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80'
       }
     ]
   },
@@ -817,6 +832,21 @@ export const CATEGORY_DATA = {
         category: 'Desserts & Sweets',
         categorySlug: 'desserts',
         image: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'des-9',
+        name: 'Warm Belgian Fudge Brownie',
+        description: 'Gooey dark chocolate walnut brownie served warm with rich chocolate sauce drizzle.',
+        price: 99,
+        rating: 4.9,
+        reviews: 370,
+        prepTime: '10 min',
+        badge: 'Under ₹99 • Midnight Sweet',
+        isVeg: true,
+        category: 'Desserts & Sweets',
+        categorySlug: 'desserts',
+        restaurant: 'Mithai & Sweet Treat Cafe',
+        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80'
       }
     ]
   },
@@ -947,6 +977,279 @@ export const CATEGORY_DATA = {
         category: 'Drinks & Shakes',
         categorySlug: 'drinks',
         image: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'drk-9',
+        name: 'Adrak Masala Cutting Chai (2 Cups)',
+        description: 'Freshly brewed ginger & cardamom Indian masala milk tea delivered piping hot in a spill-proof flask.',
+        price: 79,
+        rating: 4.9,
+        reviews: 540,
+        prepTime: '10 min',
+        badge: 'Under ₹99 • Hot Brew',
+        isVeg: true,
+        category: 'Drinks & Shakes',
+        categorySlug: 'drinks',
+        restaurant: 'Chai Point & Street Bites',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  },
+  snacks: {
+    name: 'Snacks & Chaat',
+    icon: '🍟',
+    slug: 'snacks',
+    tagline: 'Crispy street bites, loaded fries, samosas & quick munchies',
+    description: 'Crispy evening & midnight snacks from loaded peri-peri fries to piping hot samosas, Maggi bowls & pav bhaji.',
+    items: [
+      {
+        id: 'snk-1',
+        name: 'Peri Peri Loaded Masala Fries',
+        description: 'Crispy golden French fries tossed in fiery peri-peri seasoning with warm nacho cheese drizzle.',
+        price: 89,
+        rating: 4.8,
+        reviews: 410,
+        prepTime: '10-15 min',
+        badge: 'Under ₹99 • Midnight Hit',
+        isVeg: true,
+        category: 'Snacks & Chaat',
+        categorySlug: 'snacks',
+        restaurant: 'Bombay Chaat & Midnight Bites',
+        image: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'snk-2',
+        name: 'Punjabi Aloo Samosa Duo (2 pcs)',
+        description: 'Flaky golden pastry triangles stuffed with spiced mashed potatoes & peas, served with mint and tamarind dips.',
+        price: 69,
+        rating: 4.9,
+        reviews: 530,
+        prepTime: '10 min',
+        badge: 'Under ₹99 • Best Value',
+        isVeg: true,
+        category: 'Snacks & Chaat',
+        categorySlug: 'snacks',
+        restaurant: 'Chai Point & Street Bites',
+        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'snk-3',
+        name: 'Classic Masala Maggi & Cheese Bowl',
+        description: 'Steaming hot street-style masala noodles cooked with garden peas, sweet corn, butter, and melted cheddar.',
+        price: 99,
+        rating: 4.9,
+        reviews: 620,
+        prepTime: '10-12 min',
+        badge: 'Midnight Favorite',
+        isVeg: true,
+        category: 'Snacks & Chaat',
+        categorySlug: 'snacks',
+        restaurant: 'Bombay Chaat & Midnight Bites',
+        image: 'https://images.unsplash.com/photo-1612927601601-6638404737ce?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'snk-4',
+        name: 'Mumbai Pav Bhaji Street Box',
+        description: 'Rich butter-simmered mixed vegetable mash topped with coriander & onions, served with 2 toasted Amul butter pavs.',
+        price: 149,
+        rating: 4.9,
+        reviews: 380,
+        prepTime: '15 min',
+        badge: 'Under ₹149 • Popular',
+        isVeg: true,
+        category: 'Snacks & Chaat',
+        categorySlug: 'snacks',
+        restaurant: 'Bombay Chaat & Midnight Bites',
+        image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'snk-5',
+        name: 'Crispy Chicken Popcorn Bites',
+        description: 'Crunchy bite-sized spiced chicken fillets fried golden and paired with smoky chipotle garlic mayo.',
+        price: 139,
+        rating: 4.8,
+        reviews: 340,
+        prepTime: '12-15 min',
+        badge: 'Under ₹149 • Midnight',
+        isVeg: false,
+        category: 'Snacks & Chaat',
+        categorySlug: 'snacks',
+        restaurant: 'The Burger Club',
+        image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'snk-6',
+        name: 'Cheesy Garlic Breadsticks (4 pcs)',
+        description: 'Warm oven-baked garlic butter breadsticks loaded with stretchy mozzarella & oregano seasoning.',
+        price: 129,
+        rating: 4.8,
+        reviews: 295,
+        prepTime: '12-15 min',
+        badge: 'Under ₹149 • Cheesy',
+        isVeg: true,
+        category: 'Snacks & Chaat',
+        categorySlug: 'snacks',
+        restaurant: 'Pizza Paradiso & Bakery',
+        image: 'https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'snk-7',
+        name: 'Bombay Vada Pav Duo (2 pcs)',
+        description: 'Spiced potato fritters tucked in soft pav buns with dry garlic peanut chutney and fried green chillies.',
+        price: 79,
+        rating: 4.8,
+        reviews: 470,
+        prepTime: '10 min',
+        badge: 'Under ₹99 • Street Hit',
+        isVeg: true,
+        category: 'Snacks & Chaat',
+        categorySlug: 'snacks',
+        restaurant: 'Chai Point & Street Bites',
+        image: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'snk-8',
+        name: 'Fiery Chicken Wings (4 pcs)',
+        description: 'Juicy glazed hot chicken wings tossed in smoky garlic pepper sauce for late-night snacking.',
+        price: 189,
+        rating: 4.9,
+        reviews: 355,
+        prepTime: '15-20 min',
+        badge: 'Under ₹199 • Midnight',
+        isVeg: false,
+        category: 'Snacks & Chaat',
+        categorySlug: 'snacks',
+        restaurant: 'Bombay Chaat & Midnight Bites',
+        image: 'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80'
+      }
+    ]
+  },
+  arabian: {
+    name: 'Arabian & Grill',
+    icon: '🥙',
+    slug: 'arabian',
+    tagline: 'Charcoal Al-Faham, juicy shawarmas, smoky Mandi & Kunafa',
+    description: 'Authentic Middle Eastern & Arabian delights featuring rotisserie shawarmas, charcoal-grilled Al-Faham, saffron Mandi, hummus mezze & warm Kunafa.',
+    items: [
+      {
+        id: 'arb-1',
+        name: 'Classic Lebanese Chicken Shawarma',
+        description: 'Slow-roasted rotisserie chicken shaved thin, wrapped in warm kuboos with creamy garlic toum & pickled turnips.',
+        price: 149,
+        rating: 4.9,
+        reviews: 680,
+        prepTime: '12-15 min',
+        badge: 'Under ₹149 • Bestseller',
+        isVeg: false,
+        category: 'Arabian & Grill',
+        categorySlug: 'arabian',
+        restaurant: 'Al-Baik Arabian & Mandi House',
+        image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'arb-2',
+        name: 'Arabian Al-Faham Charcoal Chicken',
+        description: 'Charcoal-grilled half chicken marinated in Arabic seven-spice blend, served with kuboos bread & garlic mayo.',
+        price: 329,
+        rating: 4.9,
+        reviews: 430,
+        prepTime: '20-25 min',
+        badge: 'Signature Grill',
+        isVeg: false,
+        category: 'Arabian & Grill',
+        categorySlug: 'arabian',
+        restaurant: 'Al-Baik Arabian & Mandi House',
+        image: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'arb-3',
+        name: 'Royal Arabian Chicken Mandi',
+        description: 'Smoky Yemeni-style saffron long-grain basmati rice topped with tender spiced Mandi chicken & tomato salsa.',
+        price: 299,
+        rating: 4.9,
+        reviews: 510,
+        prepTime: '20-30 min',
+        badge: 'Crowd Favorite',
+        isVeg: false,
+        category: 'Arabian & Grill',
+        categorySlug: 'arabian',
+        restaurant: 'Al-Baik Arabian & Mandi House',
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'arb-4',
+        name: 'Hummus, Falafel & Pita Mezze Box',
+        description: 'Velvety chickpea tahini hummus with olive oil drizzle, 4 crispy herb falafels, salad & warm pita wedges.',
+        price: 189,
+        rating: 4.8,
+        reviews: 245,
+        prepTime: '15 min',
+        badge: 'Under ₹199 • Veg Mezze',
+        isVeg: true,
+        category: 'Arabian & Grill',
+        categorySlug: 'arabian',
+        restaurant: 'Al-Baik Arabian & Mandi House',
+        image: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'arb-5',
+        name: 'Crispy Falafel Kuboos Pocket',
+        description: 'Fresh chickpea falafel balls tucked into soft Arabian pita with tahini sauce, lettuce, and pickles.',
+        price: 129,
+        rating: 4.7,
+        reviews: 210,
+        prepTime: '10-15 min',
+        badge: 'Under ₹149 • Veg Shawarma',
+        isVeg: true,
+        category: 'Arabian & Grill',
+        categorySlug: 'arabian',
+        restaurant: 'Al-Baik Arabian & Mandi House',
+        image: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'arb-6',
+        name: 'Peri Peri Rumali Chicken Shawarma',
+        description: 'Extra-large rumali roti stuffed with fiery peri-peri grilled chicken shawarma, fries & garlic toum.',
+        price: 179,
+        rating: 4.9,
+        reviews: 390,
+        prepTime: '12-18 min',
+        badge: 'Under ₹199 • Midnight Hit',
+        isVeg: false,
+        category: 'Arabian & Grill',
+        categorySlug: 'arabian',
+        restaurant: 'Al-Baik Arabian & Mandi House',
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'arb-7',
+        name: 'Smoky Shish Tawook Kebab Platter',
+        description: 'Yogurt & paprika marinated grilled chicken skewers served with saffron rice, grilled tomatoes & garlic dip.',
+        price: 279,
+        rating: 4.8,
+        reviews: 195,
+        prepTime: '20-25 min',
+        badge: 'Chef Special',
+        isVeg: false,
+        category: 'Arabian & Grill',
+        categorySlug: 'arabian',
+        restaurant: 'Al-Baik Arabian & Mandi House',
+        image: 'https://www.themealdb.com/images/media/meals/kcv6hj1598733479.jpg'
+      },
+      {
+        id: 'arb-8',
+        name: 'Warm Cheese Kunafa Dessert',
+        description: 'Crisp golden kataifi pastry filled with gooey Akkawi cheese, soaked in rosewater syrup & crushed pistachios.',
+        price: 199,
+        rating: 4.9,
+        reviews: 310,
+        prepTime: '15 min',
+        badge: 'Under ₹199 • Arabic Sweet',
+        isVeg: true,
+        category: 'Arabian & Grill',
+        categorySlug: 'arabian',
+        restaurant: 'Al-Baik Arabian & Mandi House',
+        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80'
       }
     ]
   }
@@ -1033,6 +1336,24 @@ export const RESTAURANTS_DATA = [
     deliveryTime: '15-20 min',
     priceForTwo: '₹200 for two',
     image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=80'
+  },
+  {
+    id: 10,
+    name: 'Al-Baik Arabian & Mandi House',
+    cuisine: 'Arabian • Shawarma • Al-Faham • Mandi',
+    rating: 4.9,
+    deliveryTime: '20-30 min',
+    priceForTwo: '₹450 for two',
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80'
+  },
+  {
+    id: 11,
+    name: 'Bombay Chaat & Midnight Bites',
+    cuisine: 'Snacks • Loaded Fries • Late Night',
+    rating: 4.8,
+    deliveryTime: '15-25 min',
+    priceForTwo: '₹250 for two',
+    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80'
   }
 ];
 
@@ -1387,4 +1708,41 @@ export const getClosingOfferHotels = () => {
     }
   });
   return hotels;
+};
+
+// Budget foods selector helper (Under ₹99, ₹149, ₹199)
+export const getBudgetFoods = (maxPrice = 199) => {
+  return getAllFoodItems()
+    .filter((item) => typeof item.price === 'number' && item.price <= maxPrice)
+    .sort((a, b) => a.price - b.price || b.rating - a.rating);
+};
+
+// Curated Midnight Cravings (11 PM - 3 AM Late-Night Collection)
+export const MIDNIGHT_CRAVINGS_CONFIG = [
+  { id: 'arb-1', tag: 'Shawarma & Burgers', lateNightNote: 'Fresh off the vertical rotisserie till 3 AM' },
+  { id: 'arb-6', tag: 'Shawarma & Burgers', lateNightNote: 'Extra-stuffed spicy rumali wrap' },
+  { id: 'snk-1', tag: 'Snacks & Fries', lateNightNote: 'Crispy peri-peri cheese fries' },
+  { id: 'snk-3', tag: 'Snacks & Fries', lateNightNote: 'Hot midnight comfort noodle bowl' },
+  { id: 'snk-8', tag: 'Savory & Spicy', lateNightNote: 'Glazed wings for binge-watch nights' },
+  { id: 'snk-6', tag: 'Snacks & Fries', lateNightNote: 'Cheesy pull-apart garlic sticks' },
+  { id: 'brg-1', tag: 'Shawarma & Burgers', lateNightNote: 'Double smashed patty & molten cheddar' },
+  { id: 'ind-3', tag: 'Savory & Spicy', lateNightNote: 'Piping hot saffron dum biryani' },
+  { id: 'piz-2', tag: 'Savory & Spicy', lateNightNote: 'Oven-fresh pepperoni night slice' },
+  { id: 'des-9', tag: 'Sweet & Coffee', lateNightNote: 'Warm gooey fudge brownie fix' },
+  { id: 'arb-8', tag: 'Sweet & Coffee', lateNightNote: 'Hot cheese kunafa drenched in syrup' },
+  { id: 'drk-2', tag: 'Sweet & Coffee', lateNightNote: 'Chilled double-espresso caramel boost' },
+];
+
+export const getMidnightCravings = () => {
+  const allItems = getAllFoodItems();
+  const byId = new Map(allItems.map((i) => [i.id, i]));
+  return MIDNIGHT_CRAVINGS_CONFIG.map((cfg) => {
+    const item = byId.get(cfg.id);
+    if (!item) return null;
+    return {
+      ...item,
+      midnightTag: cfg.tag,
+      lateNightNote: cfg.lateNightNote,
+    };
+  }).filter(Boolean);
 };

@@ -16,18 +16,23 @@ import { aiChefApi } from '../services/api';
 import { useCart } from '../context/CartContext';
 
 const QUICK_PROMPTS = [
-  '🌶️ Spicy comfort food under ₹250',
-  '🧀 Cheesy mood under ₹300',
-  '♻️ Best closing offers under ₹150',
+  '🌙 Midnight cravings ideas',
+  '💰 Budget snacks under ₹99',
+  '🔥 Best meals under ₹149',
+  '🥙 Arabian Shawarma & Mandi',
+  '🍟 Crispy snacks & fries',
+  '🌶️ Spicy comfort under ₹199',
+  '♻️ Closing offers under ₹150',
   '🍰 Sweet dessert craving',
   '🥬 Light healthy veg meal',
 ];
 
 const BUDGET_OPTIONS = [
   { label: 'Any Budget', value: null },
-  { label: 'Under ₹150', value: 150 },
-  { label: 'Under ₹250', value: 250 },
-  { label: 'Under ₹400', value: 400 },
+  { label: 'Under ₹99', value: 99 },
+  { label: 'Under ₹149', value: 149 },
+  { label: 'Under ₹199', value: 199 },
+  { label: 'Under ₹299', value: 299 },
 ];
 
 const INITIAL_MESSAGE = {
@@ -332,6 +337,27 @@ const AIChefWidget = () => {
                   <span className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce [animation-delay:0.15s]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce [animation-delay:0.3s]" />
                   <span className="text-[11px] text-gray-400 font-semibold ml-1">Chef Aria is picking dishes...</span>
+                </div>
+              </div>
+            )}
+
+            {/* Expanded multi-row quick mood/craving suggestions on initial view */}
+            {messages.length === 1 && !isLoading && (
+              <div className="pl-9 pt-1">
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-gray-400 mb-2">
+                  Try asking Chef Aria:
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {QUICK_PROMPTS.map((prompt) => (
+                    <button
+                      key={`welcome-${prompt}`}
+                      type="button"
+                      onClick={() => sendMessage(prompt)}
+                      className="px-2.5 py-1.5 bg-white hover:bg-orange-50 text-gray-700 hover:text-primary text-[11px] font-bold rounded-xl border border-orange-100 hover:border-primary/40 shadow-sm transition-all text-left"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
                 </div>
               </div>
             )}

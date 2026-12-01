@@ -60,6 +60,20 @@ export const DEFAULT_CATEGORY_IMAGES = [
     image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=350&q=80',
     plateColor: 'from-orange-800/20 to-amber-900/40',
   },
+  {
+    id: 9,
+    name: 'Snacks & Chaat',
+    slug: 'snacks',
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=350&q=80',
+    plateColor: 'from-amber-700/20 to-red-900/40',
+  },
+  {
+    id: 10,
+    name: 'Arabian & Grill',
+    slug: 'arabian',
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=350&q=80',
+    plateColor: 'from-orange-900/20 to-amber-900/40',
+  },
 ];
 
 const CategoryList = () => {
@@ -102,8 +116,8 @@ const CategoryList = () => {
           </p>
         </div>
 
-        {/* Circular food dish grid matching the reference image layout */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-6">
+        {/* Circular food dish grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-4 sm:gap-5">
           {categories.map((category) => {
             const slug = category.slug || encodeURIComponent(category.name.toLowerCase().trim());
             return (

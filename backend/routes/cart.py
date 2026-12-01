@@ -7,8 +7,13 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from database.connection import get_db
-from database.seed import DEFAULT_OFFER_FOODS_BY_ID, _resolve_offer_food_kwargs
-from models.models import CartItem, Food, User
+from database.seed import (
+    DEFAULT_FOODS_BY_ID,
+    DEFAULT_OFFER_FOODS_BY_ID,
+    _resolve_food_kwargs,
+    _resolve_offer_food_kwargs,
+)
+from models.models import CartItem, Category, Food, User
 from routes.auth import get_current_user
 
 router = APIRouter(prefix="/api/cart", tags=["cart"])
@@ -82,6 +87,17 @@ def add_to_cart(
     if not food and body.food_id in DEFAULT_OFFER_FOODS_BY_ID:
         offer_meta = DEFAULT_OFFER_FOODS_BY_ID[body.food_id]
         food = Food(**_resolve_offer_food_kwargs(db, offer_meta))
+        db.add(food)
+        db.commit()
+        db.refresh(food)
+    elif not food and body.food_id in DEFAULT_FOODS_BY_ID:
+        food_meta = DEFAULT_FOODS_BY_ID[body.food_id]
+        # Ensure category exists first if new category (e.g. snacks / arabian)
+        cat_exists = db.query(Category).filter(Category.slug == food_meta["category_slug"]).first()
+        if not cat_exists:
+            db.add(Category(name=food_meta["category"], slug=food_meta["category_slug"], image=food_meta.get("image")))
+            db.commit()
+        food = Food(**_resolve_food_kwargs(db, food_meta))
         db.add(food)
         db.commit()
         db.refresh(food)
