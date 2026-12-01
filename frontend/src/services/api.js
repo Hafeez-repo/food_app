@@ -180,4 +180,16 @@ export const reviewsApi = {
   },
 };
 
+// ---------------------------------------------------------------------------
+// AI Chef Food Concierge API endpoint
+// ---------------------------------------------------------------------------
+export const aiChefApi = {
+  ask: async (payload) => {
+    const response = await api.post('/api/ai-chef', payload, {
+      timeout: 25000,
+    });
+    return response.data;
+  },
+};
+
 export default api;

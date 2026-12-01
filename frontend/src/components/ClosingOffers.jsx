@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Leaf,
   Clock,
@@ -18,14 +18,25 @@ import { useCart } from '../context/CartContext';
 
 const ClosingOffers = ({ isFullPage = false }) => {
   const { addToCart } = useCart();
+  const [searchParams] = useSearchParams();
 
   const [offers, setOffers] = useState(CLOSING_OFFERS_DATA);
   const [selectedHotel, setSelectedHotel] = useState('All Hotels');
+  const [searchDish, setSearchDish] = useState('');
   const [dietFilter, setDietFilter] = useState('all'); // 'all' | 'veg' | 'nonveg'
   const [sortBy, setSortBy] = useState('closing'); // 'closing' | 'discount' | 'price'
   const [secondsTick, setSecondsTick] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState({});
   const [toastMessage, setToastMessage] = useState(null);
+
+  // Sync deep-link filters when navigated from AI Chef recommendation card
+  useEffect(() => {
+    if (!isFullPage) return;
+    const hotelParam = searchParams.get('hotel');
+    const qParam = searchParams.get('q');
+    if (hotelParam) setSelectedHotel(hotelParam);
+    if (qParam !== null) setSearchDish(qParam);
+  }, [searchParams, isFullPage]);
 
   // Sync fresh offers from API while preserving instant first-paint data
   useEffect(() => {
@@ -59,8 +70,12 @@ const ClosingOffers = ({ isFullPage = false }) => {
   }, [offers]);
 
   const filteredOffers = useMemo(() => {
+    const q = searchDish.trim().toLowerCase();
     let list = offers.filter((offer) => {
       if (selectedHotel !== 'All Hotels' && offer.restaurant !== selectedHotel) {
+        return false;
+      }
+      if (q && !offer.name.toLowerCase().includes(q) && !offer.restaurant.toLowerCase().includes(q)) {
         return false;
       }
       if (dietFilter === 'veg' && !offer.isVeg) return false;
@@ -77,7 +92,7 @@ const ClosingOffers = ({ isFullPage = false }) => {
     }
 
     return isFullPage ? list : list.slice(0, 6);
-  }, [offers, selectedHotel, dietFilter, sortBy, isFullPage]);
+  }, [offers, selectedHotel, searchDish, dietFilter, sortBy, isFullPage]);
 
   const totalPortionsAvailable = useMemo(
     () => offers.reduce((sum, o) => sum + (o.portionsLeft || 0), 0),
@@ -204,7 +219,10 @@ const ClosingOffers = ({ isFullPage = false }) => {
               return (
                 <button
                   key={hotel}
-                  onClick={() => setSelectedHotel(hotel)}
+                  onClick={() => {
+                    setSelectedHotel(hotel);
+                    setSearchDish('');
+                  }}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all border ${
                     active
                       ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
@@ -240,7 +258,16 @@ const ClosingOffers = ({ isFullPage = false }) => {
             ))}
           </div>
 
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex items-center gap-2 flex-wrap">
+            {searchDish && (
+              <button
+                onClick={() => setSearchDish('')}
+                className="px-3 py-1.5 rounded-full text-xs font-bold bg-orange-100 text-primary border border-orange-200 hover:bg-orange-200 transition-colors"
+                title="Show all dishes"
+              >
+                Showing: "{searchDish}" ×
+              </button>
+            )}
             <span className="text-gray-500 font-semibold">Sort:</span>
             <select
               value={sortBy}

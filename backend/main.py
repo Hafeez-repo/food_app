@@ -8,6 +8,7 @@ from routes.orders import router as orders_router
 from routes.auth import router as auth_router
 from routes.cart import router as cart_router
 from routes.reviews import router as reviews_router
+from routes.ai_chef import router as ai_chef_router
 from database.seed import init_db
 from database.connection import get_db, DB_TYPE, engine
 from models.models import Restaurant, Category, User, Order
@@ -40,6 +41,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(cart_router)
 app.include_router(reviews_router)
+app.include_router(ai_chef_router)
 app.include_router(restaurants_router)
 app.include_router(foods_router)
 app.include_router(orders_router)
