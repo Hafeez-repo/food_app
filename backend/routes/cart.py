@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from database.connection import get_db
+from database.seed import DEFAULT_OFFER_FOODS_BY_ID, _resolve_offer_food_kwargs
 from models.models import CartItem, Food, User
 from routes.auth import get_current_user
 
@@ -78,6 +79,12 @@ def add_to_cart(
         raise HTTPException(status_code=422, detail="Quantity must be at least 1.")
 
     food = db.query(Food).filter(Food.id == body.food_id).first()
+    if not food and body.food_id in DEFAULT_OFFER_FOODS_BY_ID:
+        offer_meta = DEFAULT_OFFER_FOODS_BY_ID[body.food_id]
+        food = Food(**_resolve_offer_food_kwargs(db, offer_meta))
+        db.add(food)
+        db.commit()
+        db.refresh(food)
     if not food:
         raise HTTPException(status_code=404, detail=f"Food '{body.food_id}' not found.")
 

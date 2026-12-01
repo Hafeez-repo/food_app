@@ -118,6 +118,14 @@ export const restaurantsApi = {
   },
 };
 
+export const offersApi = {
+  getAll: async (restaurant = 'all') => {
+    const params = restaurant && restaurant !== 'all' ? { restaurant } : {};
+    const response = await api.get('/api/offers', { params });
+    return response.data;
+  },
+};
+
 // ---------------------------------------------------------------------------
 // Root / Health check API
 // ---------------------------------------------------------------------------

@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from database.connection import get_db
-from database.seed import DEFAULT_CATEGORIES
+from database.seed import DEFAULT_CATEGORIES, DEFAULT_OFFER_FOODS
 from models.models import Category, Food
 
 router = APIRouter(tags=["foods"])
@@ -77,7 +77,7 @@ def get_foods(
         return []
 
     try:
-        query = db.query(Food)
+        query = db.query(Food).filter(~Food.id.like("offer-%"))
         if category_slug and category_slug.lower() != "all":
             query = query.filter(Food.category_slug == category_slug.lower())
         if q:
@@ -87,3 +87,39 @@ def get_foods(
     except Exception as e:
         print(f"[foods] Food query error: {e}")
         return []
+
+
+@router.get("/api/offers")
+def get_closing_offers(restaurant: Optional[str] = Query(None)):
+    """
+    Return closing-hour surplus food offers from multiple partner hotels/restaurants
+    aimed at reducing daily kitchen food waste.
+    """
+    offers = [
+        {
+            "id": o["id"],
+            "name": o["name"],
+            "description": o["description"],
+            "price": o["price"],
+            "originalPrice": o["original_price"],
+            "discountPercent": o["discount_percent"],
+            "closingTime": o["closing_time"],
+            "minutesLeft": o["minutes_left"],
+            "portionsLeft": o["portions_left"],
+            "wasteSavedKg": o["waste_saved_kg"],
+            "rating": o["rating"],
+            "reviews": o["reviews"],
+            "prepTime": o["prep_time"],
+            "badge": o["badge"],
+            "isVeg": o["is_veg"],
+            "category": o["category"],
+            "categorySlug": o["category_slug"],
+            "restaurantId": o["restaurant_id"],
+            "restaurant": o["restaurant_name"],
+            "image": o["image"],
+        }
+        for o in DEFAULT_OFFER_FOODS
+    ]
+    if restaurant and restaurant.lower() != "all":
+        offers = [o for o in offers if o["restaurant"].lower() == restaurant.lower()]
+    return offers

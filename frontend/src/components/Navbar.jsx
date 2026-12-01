@@ -314,7 +314,16 @@ const Navbar = () => {
           </div>
 
           {/* Navigation Items */}
-          <div className="flex items-center space-x-5">
+          <div className="flex items-center space-x-4 sm:space-x-5">
+            <Link
+              to="/offers"
+              className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-extrabold transition-colors px-3 py-1.5 rounded-full"
+              title="Closing-hour surplus food deals to reduce waste"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Food Offers</span>
+            </Link>
+
             <Link
               to="/category/all"
               className="hidden lg:inline-flex text-gray-600 hover:text-primary text-sm font-semibold transition-colors px-2 py-1"

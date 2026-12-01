@@ -1042,9 +1042,259 @@ DEFAULT_FOODS = [
     },
 ]
 
+# Closing-Hour Food Waste Reduction Offers across multiple partner hotels/restaurants.
+# Each entry maps to a real Food row (id="offer-*") stored at the discounted offer price
+# so Cart, Razorpay, and Orders process the discounted price cleanly.
+DEFAULT_OFFER_FOODS = [
+    {
+        "id": "offer-1",
+        "name": "Hyderabadi Dum Biryani Surplus Box",
+        "description": "Fresh evening batch aromatic saffron chicken biryani packed before kitchen closing to prevent food waste.",
+        "price": 169.0,
+        "original_price": 379.0,
+        "discount_percent": 55,
+        "closing_time": "11:00 PM",
+        "minutes_left": 38,
+        "portions_left": 4,
+        "waste_saved_kg": 0.65,
+        "rating": 4.9,
+        "reviews": 142,
+        "prep_time": "10-15 min",
+        "badge": "55% OFF • Save Food",
+        "is_veg": False,
+        "category": "Biryani & Indian",
+        "category_slug": "indian",
+        "restaurant_id": 2,
+        "restaurant_name": "Bawarchi Biryani House",
+        "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "offer-2",
+        "name": "Dal Makhani & Garlic Naan Closing Combo",
+        "description": "Slow-cooked black lentils & 2 fresh tandoori naans offered at half price during our end-of-day zero-waste hour.",
+        "price": 135.0,
+        "original_price": 269.0,
+        "discount_percent": 50,
+        "closing_time": "10:45 PM",
+        "minutes_left": 25,
+        "portions_left": 3,
+        "waste_saved_kg": 0.55,
+        "rating": 4.8,
+        "reviews": 98,
+        "prep_time": "10-15 min",
+        "badge": "50% OFF • Zero Waste",
+        "is_veg": True,
+        "category": "Biryani & Indian",
+        "category_slug": "indian",
+        "restaurant_id": 1,
+        "restaurant_name": "Punjab Grill & Dhaba",
+        "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "offer-3",
+        "name": "Margherita & Paneer Pizza Rescue Deal",
+        "description": "Fresh stone-baked artisan pizza dough & toppings prepared for evening service—available before oven shutoff.",
+        "price": 159.0,
+        "original_price": 359.0,
+        "discount_percent": 56,
+        "closing_time": "11:15 PM",
+        "minutes_left": 52,
+        "portions_left": 2,
+        "waste_saved_kg": 0.60,
+        "rating": 4.9,
+        "reviews": 115,
+        "prep_time": "12-18 min",
+        "badge": "56% OFF • Closing Soon",
+        "is_veg": True,
+        "category": "Pizza",
+        "category_slug": "pizza",
+        "restaurant_id": 3,
+        "restaurant_name": "Pizza Paradiso & Bakery",
+        "image": "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "offer-4",
+        "name": "Double Pepperoni Late-Night Surplus",
+        "description": "Hot whole-milk mozzarella & crispy pepperoni slice box rescued from nightly bakery closing.",
+        "price": 195.0,
+        "original_price": 389.0,
+        "discount_percent": 50,
+        "closing_time": "11:15 PM",
+        "minutes_left": 52,
+        "portions_left": 5,
+        "waste_saved_kg": 0.55,
+        "rating": 4.8,
+        "reviews": 87,
+        "prep_time": "12-18 min",
+        "badge": "50% OFF • Save Food",
+        "is_veg": False,
+        "category": "Pizza",
+        "category_slug": "pizza",
+        "restaurant_id": 3,
+        "restaurant_name": "Pizza Paradiso & Bakery",
+        "image": "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "offer-5",
+        "name": "Classic Smash Burger Closing Saver",
+        "description": "Freshly seared brioche cheeseburger bundle offered at closing discount to keep kitchen waste at zero.",
+        "price": 129.0,
+        "original_price": 249.0,
+        "discount_percent": 48,
+        "closing_time": "11:30 PM",
+        "minutes_left": 65,
+        "portions_left": 4,
+        "waste_saved_kg": 0.40,
+        "rating": 4.8,
+        "reviews": 134,
+        "prep_time": "10-15 min",
+        "badge": "48% OFF • Night Deal",
+        "is_veg": False,
+        "category": "Burger",
+        "category_slug": "burger",
+        "restaurant_id": 4,
+        "restaurant_name": "The Burger Club",
+        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "offer-6",
+        "name": "Veg Hakka Noodles & Manchurian Box",
+        "description": "Wok-tossed Indo-Chinese dinner box packed fresh before kitchen closing at nearly 55% off.",
+        "price": 119.0,
+        "original_price": 269.0,
+        "discount_percent": 56,
+        "closing_time": "10:40 PM",
+        "minutes_left": 22,
+        "portions_left": 2,
+        "waste_saved_kg": 0.50,
+        "rating": 4.8,
+        "reviews": 109,
+        "prep_time": "10-15 min",
+        "badge": "56% OFF • Hurry",
+        "is_veg": True,
+        "category": "Chinese & Asian",
+        "category_slug": "chinese",
+        "restaurant_id": 5,
+        "restaurant_name": "Dragon Wok Kitchen",
+        "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "offer-7",
+        "name": "Artisan Tiramisu & Gelato Surplus Pack",
+        "description": "Freshly chilled patisserie tiramisu and dessert portions saved from end-of-day display.",
+        "price": 99.0,
+        "original_price": 239.0,
+        "discount_percent": 59,
+        "closing_time": "10:30 PM",
+        "minutes_left": 18,
+        "portions_left": 3,
+        "waste_saved_kg": 0.35,
+        "rating": 4.9,
+        "reviews": 164,
+        "prep_time": "5-10 min",
+        "badge": "59% OFF • Last Batch",
+        "is_veg": True,
+        "category": "Desserts & Sweets",
+        "category_slug": "desserts",
+        "restaurant_id": 6,
+        "restaurant_name": "Mithai & Sweet Treat Cafe",
+        "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "offer-8",
+        "name": "Mysore Masala Dosa & Vada Rescue Meal",
+        "description": "Last-hour fermented dosa batter & hot sambar combo from our South Indian counter before closing.",
+        "price": 89.0,
+        "original_price": 179.0,
+        "discount_percent": 50,
+        "closing_time": "10:50 PM",
+        "minutes_left": 30,
+        "portions_left": 6,
+        "waste_saved_kg": 0.45,
+        "rating": 4.9,
+        "reviews": 122,
+        "prep_time": "10-15 min",
+        "badge": "50% OFF • Save Food",
+        "is_veg": True,
+        "category": "South Indian",
+        "category_slug": "south-indian",
+        "restaurant_id": 7,
+        "restaurant_name": "Dosa Corner & South Express",
+        "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "offer-9",
+        "name": "Tandoori Chicken Half Platter Closing Offer",
+        "description": "Chargrilled evening tandoor batch offered at a steep closing discount to eliminate leftover food waste.",
+        "price": 225.0,
+        "original_price": 499.0,
+        "discount_percent": 55,
+        "closing_time": "10:45 PM",
+        "minutes_left": 25,
+        "portions_left": 2,
+        "waste_saved_kg": 0.75,
+        "rating": 4.9,
+        "reviews": 89,
+        "prep_time": "15-20 min",
+        "badge": "55% OFF • Zero Waste",
+        "is_veg": False,
+        "category": "Biryani & Indian",
+        "category_slug": "indian",
+        "restaurant_id": 1,
+        "restaurant_name": "Punjab Grill & Dhaba",
+        "image": "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=600&q=80",
+    },
+    {
+        "id": "offer-10",
+        "name": "Steamed Dim Sum Platter Closing Special",
+        "description": "Handcrafted Asian dumplings from our evening steamer batch at 52% off before kitchen close.",
+        "price": 165.0,
+        "original_price": 349.0,
+        "discount_percent": 53,
+        "closing_time": "11:05 PM",
+        "minutes_left": 45,
+        "portions_left": 4,
+        "waste_saved_kg": 0.45,
+        "rating": 4.8,
+        "reviews": 76,
+        "prep_time": "10-15 min",
+        "badge": "53% OFF • Fresh Save",
+        "is_veg": False,
+        "category": "Chinese & Asian",
+        "category_slug": "chinese",
+        "restaurant_id": 8,
+        "restaurant_name": "Tokyo Sushi & Asian Bar",
+        "image": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80",
+    },
+]
+
+DEFAULT_OFFER_FOODS_BY_ID = {item["id"]: item for item in DEFAULT_OFFER_FOODS}
+
+
+def _resolve_offer_food_kwargs(db: Session, offer: dict) -> dict:
+    """Build Food model kwargs resolving restaurant_id safely by restaurant name."""
+    rest = db.query(Restaurant).filter(Restaurant.name == offer["restaurant_name"]).first()
+    if rest is None and offer.get("restaurant_id"):
+        rest = db.query(Restaurant).filter(Restaurant.id == offer["restaurant_id"]).first()
+    return {
+        "id": offer["id"],
+        "name": offer["name"],
+        "description": offer["description"],
+        "price": offer["price"],
+        "rating": offer["rating"],
+        "reviews": offer["reviews"],
+        "prep_time": offer["prep_time"],
+        "badge": offer["badge"],
+        "is_veg": offer["is_veg"],
+        "category": offer["category"],
+        "category_slug": offer["category_slug"],
+        "restaurant_id": rest.id if rest else None,
+        "image": offer["image"],
+    }
+
 
 def _seed_catalog(db: Session) -> None:
-    """Seed categories, restaurants, and foods if missing."""
+    """Seed categories, restaurants, foods, and closing-hour offer foods if missing."""
     if db.query(Category).count() == 0:
         for cat in DEFAULT_CATEGORIES:
             db.add(Category(name=cat["name"], slug=cat["slug"], image=cat["image"]))
@@ -1071,6 +1321,20 @@ def _seed_catalog(db: Session) -> None:
             db.add(Food(**food))
         db.commit()
         logger.info("Default foods seeded (%d items).", len(DEFAULT_FOODS))
+
+    # Ensure closing-hour surplus offer foods exist in foods table
+    existing_offer_ids = {
+        row[0]
+        for row in db.query(Food.id).filter(Food.id.like("offer-%")).all()
+    }
+    added_offers = 0
+    for offer in DEFAULT_OFFER_FOODS:
+        if offer["id"] not in existing_offer_ids:
+            db.add(Food(**_resolve_offer_food_kwargs(db, offer)))
+            added_offers += 1
+    if added_offers:
+        db.commit()
+        logger.info("Closing-hour offer foods seeded (%d items).", added_offers)
 
     if db.query(Review).count() == 0:
         sample_reviews = [
